@@ -57,16 +57,5 @@ function ns.RegisterOptions()
     )
     Settings.CreateCheckbox(category, preferAquatic, L.OPT_PREFER_AQUATIC_TT)
 
-    local safeFlying = Settings.RegisterAddOnSetting(
-        category,
-        "SwiftMount_SAFE_FLYING_DISMOUNT",
-        "safeFlyingDismount",
-        SwiftMountDB,
-        Settings.VarType.Boolean,
-        L.OPT_SAFE_FLYING_DISMOUNT,
-        false
-    )
-    Settings.CreateCheckbox(category, safeFlying, L.OPT_SAFE_FLYING_DISMOUNT_TT)
-
     Settings.RegisterAddOnCategory(category)
 end

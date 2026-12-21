@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "Retirer la monture par défaut"
 
 L.ERR_IN_COMBAT = "Impossible d'invoquer une monture en combat."
 L.ERR_NO_USABLE_MOUNT = "Aucune monture utilisable trouvée."
-L.ERR_FLYING_PROTECTED = "Descente bloquée en vol (Descente sécurisée en vol est activée)."
 L.ERR_OPEN_OPTIONS_COMBAT = "Impossible d'ouvrir les options de l'addon en combat."
 L.OPTIONS_UNAVAILABLE = "Les options de l'addon ne sont pas disponibles dans cet état du client."
 L.MSG_DEFAULT_SET = "Monture par défaut définie sur %s."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "Monture par défaut du compte"
 L.OPT_ACCOUNT_DEFAULT_TT = "Partage votre monture par défaut entre tous vos personnages au lieu de la sauvegarder par personnage."
 L.OPT_PREFER_AQUATIC = "Privilégier les montures aquatiques dans l'eau"
 L.OPT_PREFER_AQUATIC_TT = "Privilégie les montures aquatiques en nageant à la surface (toujours privilégiées sous l'eau)."
-L.OPT_SAFE_FLYING_DISMOUNT = "Descente sécurisée en vol"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "Empêche votre raccourci SwiftMount et /mount de vous faire descendre en vol."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

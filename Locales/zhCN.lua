@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "清除默认坐骑"
 
 L.ERR_IN_COMBAT = "战斗中无法召唤坐骑。"
 L.ERR_NO_USABLE_MOUNT = "未找到可用的坐骑。"
-L.ERR_FLYING_PROTECTED = "飞行时已阻止下坐骑（已启用安全飞行下坐骑）。"
 L.ERR_OPEN_OPTIONS_COMBAT = "战斗中无法打开插件选项。"
 L.OPTIONS_UNAVAILABLE = "当前客户端状态下插件选项不可用。"
 L.MSG_DEFAULT_SET = "默认坐骑已设为 %s。"
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "账号共用默认坐骑"
 L.OPT_ACCOUNT_DEFAULT_TT = "在所有角色间共享默认坐骑，而不是按角色单独保存。"
 L.OPT_PREFER_AQUATIC = "水中优先水生坐骑"
 L.OPT_PREFER_AQUATIC_TT = "在水面游泳时优先选择水生坐骑（水下始终优先）。"
-L.OPT_SAFE_FLYING_DISMOUNT = "安全飞行下坐骑"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "防止在空中误按 SwiftMount 快捷键或 /mount 而摔落。"
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

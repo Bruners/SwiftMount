@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "Standardreittier entfernen"
 
 L.ERR_IN_COMBAT = "Im Kampf kann kein Reittier gerufen werden."
 L.ERR_NO_USABLE_MOUNT = "Kein nutzbares Reittier gefunden."
-L.ERR_FLYING_PROTECTED = "Absteigen im Flug blockiert (Sicheres Absteigen im Flug ist aktiv)."
 L.ERR_OPEN_OPTIONS_COMBAT = "Addon-Optionen können im Kampf nicht geöffnet werden."
 L.OPTIONS_UNAVAILABLE = "Addon-Optionen sind in diesem Client-Zustand nicht verfügbar."
 L.MSG_DEFAULT_SET = "Standardreittier auf %s festgelegt."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "Accountweites Standardreittier"
 L.OPT_ACCOUNT_DEFAULT_TT = "Das Standardreittier für alle Charaktere teilen statt pro Charakter zu speichern."
 L.OPT_PREFER_AQUATIC = "Wasserreittiere im Wasser bevorzugen"
 L.OPT_PREFER_AQUATIC_TT = "Beim Schwimmen an der Oberfläche Wasserreittiere bevorzugen (unter Wasser immer)."
-L.OPT_SAFE_FLYING_DISMOUNT = "Sicheres Absteigen im Flug"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "Verhindert das Absteigen in der Luft über die SwiftMount-Taste und /mount."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

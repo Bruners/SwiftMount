@@ -6,21 +6,11 @@ local RIDING_SKILL_ID = 762
 local BINDING_ACTION = "SWIFTMOUNT_SUMMON"
 ns.BINDING_ACTION = BINDING_ACTION
 
--- Mount type IDs from WoW client mount data (Blizzard_MountCollection / MountType).
-local FLYING_MOUNT_TYPES = {
-    [247] = true, -- Red Flying Cloud / disc
-    [248] = true, -- Flying / dual flying-ground
-    [402] = true, -- Dragonriding / skyriding
-    [407] = true, -- Flying + aquatic
-    [424] = true, -- Dragonriding + ground
-    [436] = true, -- Dual skyriding/swimming
-}
-
 local AQUATIC_MOUNT_TYPES = {
     [231] = true, -- Riding / Sea Turtle (usable on land, slow)
     [232] = true, -- Vashj'ir Seahorse (underwater only)
     [254] = true, -- Subdued Seahorse / underwater only
-    [407] = true, -- Flying + aquatic
+    [407] = true, -- Hybrid aquatic
     [412] = true, -- Ground + aquatic
 }
 
@@ -29,13 +19,10 @@ local UNDERWATER_ONLY_TYPES = {
     [254] = true,
 }
 
--- Classic riding training spell IDs mapped to { groundSpeed, flySpeed }.
+-- Forever riding training spell IDs mapped to ground speed.
 local RIDING_SPELLS = {
-    { spellID = 90265, ground = 100, fly = 310 }, -- Master Riding
-    { spellID = 34091, ground = 100, fly = 280 }, -- Artisan Riding
-    { spellID = 34090, ground = 100, fly = 150 }, -- Expert Riding
-    { spellID = 33391, ground = 100, fly = 0 },   -- Journeyman Riding
-    { spellID = 33388, ground = 60,  fly = 0 },   -- Apprentice Riding
+    { spellID = 33391, ground = 100 }, -- Journeyman Riding
+    { spellID = 33388, ground = 60 },  -- Apprentice Riding
 }
 
 -- Well-known classic class mount spell IDs whose descriptions omit percentage numbers.
@@ -73,9 +60,6 @@ local function InitSavedVariables()
         end
         if SwiftMountDB.preferAquaticInWater == nil then
             SwiftMountDB.preferAquaticInWater = true
-        end
-        if SwiftMountDB.safeFlyingDismount == nil then
-            SwiftMountDB.safeFlyingDismount = false
         end
     end
     SwiftMountDB.schemaVersion = CURRENT_SCHEMA
@@ -138,23 +122,16 @@ function ns.InvalidateMountCache()
     end
 end
 
--- Determines the player's highest learned ground and flying speeds from Riding skill rank
+-- Determines the player's highest learned ground speed from Riding skill rank
 -- and known riding training spells, taking the maximum verified signal.
 function ns.GetPlayerRidingSpeeds()
     local maxGround = 0
-    local maxFly = 0
 
     if C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID then
         local info = C_SkillInfo.GetSkillLineInfoByID(RIDING_SKILL_ID)
         if info and type(info.rank) == "number" and not IsSecret(info.rank) then
             local rank = info.rank
-            if rank >= 375 then
-                maxGround, maxFly = 100, 310
-            elseif rank >= 300 then
-                maxGround, maxFly = 100, 280
-            elseif rank >= 225 then
-                maxGround, maxFly = 100, 150
-            elseif rank >= 150 then
+            if rank >= 150 then
                 maxGround = 100
             elseif rank >= 75 then
                 maxGround = 60
@@ -169,9 +146,6 @@ function ns.GetPlayerRidingSpeeds()
                 if entry.ground > maxGround then
                     maxGround = entry.ground
                 end
-                if entry.fly > maxFly then
-                    maxFly = entry.fly
-                end
                 break
             end
         end
@@ -180,7 +154,7 @@ function ns.GetPlayerRidingSpeeds()
     if maxGround == 0 then
         maxGround = 60
     end
-    return maxGround, maxFly
+    return maxGround
 end
 
 local function ExtractSpeedFromText(text)
@@ -258,7 +232,6 @@ function ns.GetMountProfile(mountID, spellID)
         mountTypeID = mTypeID
     end
 
-    local isFlying = mountTypeID ~= nil and FLYING_MOUNT_TYPES[mountTypeID] == true
     local isAquatic = mountTypeID ~= nil and AQUATIC_MOUNT_TYPES[mountTypeID] == true
     local isUnderwaterOnly = mountTypeID ~= nil and UNDERWATER_ONLY_TYPES[mountTypeID] == true
     local isTurtle = mountTypeID == 231
@@ -280,9 +253,6 @@ function ns.GetMountProfile(mountID, spellID)
             fixedSpeed = 100
         elseif mountTypeID == 284 then
             fixedSpeed = 60
-        elseif isFlying then
-            -- Modern/Forever flying mounts without an explicit cap scale with riding skill.
-            scalesWithRiding = true
         else
             -- Unknown ground mount: treat as scaling cautiously rather than discarding it.
             scalesWithRiding = true
@@ -291,7 +261,6 @@ function ns.GetMountProfile(mountID, spellID)
 
     local profile = {
         mountTypeID = mountTypeID,
-        isFlying = isFlying,
         isAquatic = isAquatic,
         isUnderwaterOnly = isUnderwaterOnly,
         isTurtle = isTurtle,
@@ -302,32 +271,16 @@ function ns.GetMountProfile(mountID, spellID)
     return profile
 end
 
-local function GetEffectiveSpeeds(profile, maxGround, maxFly)
-    local groundSpeed
-    local flySpeed = 0
-
+local function GetEffectiveGroundSpeed(profile, maxGround)
     if profile.isTurtle then
         -- Deprioritize slow turtles on dry land unless no other mount is usable.
-        groundSpeed = 10
+        return 10
     elseif profile.scalesWithRiding then
-        groundSpeed = maxGround
+        return maxGround
     elseif profile.fixedSpeed then
-        groundSpeed = math.min(profile.fixedSpeed, maxGround > 0 and maxGround or profile.fixedSpeed)
-    else
-        groundSpeed = maxGround
+        return math.min(profile.fixedSpeed, maxGround > 0 and maxGround or profile.fixedSpeed)
     end
-
-    if profile.isFlying then
-        if profile.scalesWithRiding then
-            flySpeed = maxFly
-        elseif profile.fixedSpeed then
-            flySpeed = math.min(profile.fixedSpeed, maxFly > 0 and maxFly or profile.fixedSpeed)
-        else
-            flySpeed = maxFly
-        end
-    end
-
-    return groundSpeed, flySpeed
+    return maxGround
 end
 
 local function FilterFastest(bucket)
@@ -394,10 +347,6 @@ end
 
 function ns.SummonMount(forceRandom)
     if IsMounted and IsMounted() then
-        if SwiftMountDB and SwiftMountDB.safeFlyingDismount and IsFlying and IsFlying() then
-            ns.Print(L.ERR_FLYING_PROTECTED)
-            return
-        end
         if Dismount then
             Dismount()
         end
@@ -421,10 +370,9 @@ function ns.SummonMount(forceRandom)
         end
     end
 
-    local maxGround, maxFly = ns.GetPlayerRidingSpeeds()
+    local maxGround = ns.GetPlayerRidingSpeeds()
     local mountIDs = C_MountJournal.GetMountIDs()
     local aquatic = {}
-    local flying = {}
     local ground = {}
     local groundFallback = {}
 
@@ -438,13 +386,10 @@ function ns.SummonMount(forceRandom)
             end
             if isUsable then
                 local profile = ns.GetMountProfile(mountID, spellID)
-                local groundSpeed, flySpeed = GetEffectiveSpeeds(profile, maxGround, maxFly)
+                local groundSpeed = GetEffectiveGroundSpeed(profile, maxGround)
 
                 if profile.isAquatic then
                     aquatic[#aquatic + 1] = { mountID = mountID, score = profile.isTurtle and 60 or 100 }
-                end
-                if profile.isFlying and maxFly > 0 then
-                    flying[#flying + 1] = { mountID = mountID, score = flySpeed }
                 end
                 if not profile.isUnderwaterOnly then
                     if profile.isTurtle then
@@ -459,19 +404,14 @@ function ns.SummonMount(forceRandom)
 
     local inWater = (IsSubmerged and IsSubmerged())
         or (SwiftMountDB and SwiftMountDB.preferAquaticInWater and IsSwimming and IsSwimming())
-    local canFlyHere = IsFlyableArea and IsFlyableArea() and maxFly > 0
 
     local activeBucket
     if inWater and #aquatic > 0 then
         activeBucket = aquatic
-    elseif canFlyHere and #flying > 0 then
-        activeBucket = flying
     elseif #ground > 0 then
         activeBucket = ground
     elseif #groundFallback > 0 then
         activeBucket = groundFallback
-    elseif #flying > 0 then
-        activeBucket = flying
     elseif #aquatic > 0 then
         activeBucket = aquatic
     else

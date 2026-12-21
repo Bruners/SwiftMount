@@ -21,7 +21,7 @@ One-button fastest mount, default mount, and Mount Journal keybind for WoW Forev
 **Description:**  
 SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 - **One key to mount or dismount** — bind `SwiftMount -> Summon Mount / Dismount` in WoW's Keybindings UI or directly inside the Mount Journal.
-- **Smart fastest-mount selection** — detects your riding skill and learned riding spells, filters to your fastest usable mounts, avoids repeating your last mount, picks aquatic mounts in water, flying mounts in flyable areas, and avoids underwater-only/turtle mounts on dry land.
+- **Smart fastest-mount selection** — detects your riding skill and learned riding spells, filters to your fastest usable mounts, avoids repeating your last mount, picks aquatic mounts in water, and avoids underwater-only/turtle mounts on dry land.
 - **Default Mount + Shift override** — set a favorite default mount per character or account-wide. Hold `Shift` on your keybind or run `/mount random` anytime to summon a random fastest mount instead.
 - **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, subtle cyan star badge, and combat-safe inline keybind button.
 - **Clean built-in Options** — `Options -> AddOns -> SwiftMount` with no external libraries required.
@@ -31,7 +31,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 ## Features
 - **Keybinding:** `SwiftMount` -> `Summon Mount / Dismount` in WoW's default Keybindings UI (`AddOns` category).
 - **Default Mount & Shift Override:** Summons your Default Mount when set; otherwise picks randomly among your fastest usable mounts. Hold `Shift` on the keybind or run `/mount random` to force a random fastest mount.
-- **Speed & Environment Awareness:** Evaluates riding skill rank (`C_SkillInfo.GetSkillLineInfoByID(762)`) and known riding spells (`C_SpellBook.IsSpellKnown`), parses mount spell descriptions/tooltips (guarded against secret values), prefers aquatic mounts in water, flying mounts in flyable areas, includes `mountTypeID` `407` (flying + aquatic) in flying candidates, and avoids underwater-only/turtle mounts on land.
+- **Speed & Environment Awareness:** Evaluates riding skill rank (`C_SkillInfo.GetSkillLineInfoByID(762)`) and known riding spells (`C_SpellBook.IsSpellKnown`), parses mount spell descriptions/tooltips (guarded against secret values), prefers aquatic mounts in water, and avoids underwater-only/turtle mounts on land.
 - **Cache Freshness:** Invalidates cached mount profiles on `SKILL_LINES_CHANGED`, `SPELLS_CHANGED`, `COMPANION_LEARNED`, `COMPANION_UNLEARNED`, and `NEW_MOUNT_ADDED`.
 - **Mount Journal Controls:**
   - `Set Default` / `Clear Default` button next to the Mount button (auto-sized for translated labels).
@@ -42,7 +42,6 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
   - Prefer fastest mounts
   - Account-wide default mount
   - Prefer aquatic mounts in water
-  - Safe flying dismount
 
 ## Slash Commands
 - `/mount` — Dismount if mounted, else summon Default Mount or random fastest mount.
@@ -55,17 +54,17 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 
 | Locale | Language | File | Keys | Review Status |
 |---|---|---|---|---|
-| `enUS` | English (base) | `Locales/Base.lua` | 35/35 | Base fallback catalog |
-| `deDE` | German | `Locales/deDE.lua` | 34/34 | AI-assisted / unreviewed |
-| `esES` | Spanish (EU) | `Locales/esES.lua` | 34/34 | AI-assisted / unreviewed |
-| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 34/34 | AI-assisted / unreviewed |
-| `frFR` | French | `Locales/frFR.lua` | 34/34 | AI-assisted / unreviewed |
-| `itIT` | Italian | `Locales/itIT.lua` | 34/34 | AI-assisted / unreviewed |
-| `koKR` | Korean | `Locales/koKR.lua` | 34/34 | AI-assisted / unreviewed |
-| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 34/34 | AI-assisted / unreviewed |
-| `ruRU` | Russian | `Locales/ruRU.lua` | 34/34 | AI-assisted / unreviewed |
-| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 34/34 | AI-assisted / unreviewed |
-| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 34/34 | AI-assisted / unreviewed |
+| `enUS` | English (base) | `Locales/Base.lua` | 32/32 | Base fallback catalog |
+| `deDE` | German | `Locales/deDE.lua` | 31/31 | AI-assisted / unreviewed |
+| `esES` | Spanish (EU) | `Locales/esES.lua` | 31/31 | AI-assisted / unreviewed |
+| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 31/31 | AI-assisted / unreviewed |
+| `frFR` | French | `Locales/frFR.lua` | 31/31 | AI-assisted / unreviewed |
+| `itIT` | Italian | `Locales/itIT.lua` | 31/31 | AI-assisted / unreviewed |
+| `koKR` | Korean | `Locales/koKR.lua` | 31/31 | AI-assisted / unreviewed |
+| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 31/31 | AI-assisted / unreviewed |
+| `ruRU` | Russian | `Locales/ruRU.lua` | 31/31 | AI-assisted / unreviewed |
+| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 31/31 | AI-assisted / unreviewed |
+| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 31/31 | AI-assisted / unreviewed |
 
 All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/Base.lua`. Contributions and native-speaker wording reviews are welcome.
 

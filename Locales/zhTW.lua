@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "清除預設坐騎"
 
 L.ERR_IN_COMBAT = "戰鬥中無法召喚坐騎。"
 L.ERR_NO_USABLE_MOUNT = "找不到可用的坐騎。"
-L.ERR_FLYING_PROTECTED = "飛行時已阻止下坐騎（已啟用安全飛行下坐騎）。"
 L.ERR_OPEN_OPTIONS_COMBAT = "戰鬥中無法開啟插件選項。"
 L.OPTIONS_UNAVAILABLE = "目前用戶端狀態下插件選項不可用。"
 L.MSG_DEFAULT_SET = "預設坐騎已設為 %s。"
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "帳號共用預設坐騎"
 L.OPT_ACCOUNT_DEFAULT_TT = "在所有角色間共用預設坐騎，而非依角色個別儲存。"
 L.OPT_PREFER_AQUATIC = "水中優先水生坐騎"
 L.OPT_PREFER_AQUATIC_TT = "在水面游泳時優先選擇水生坐騎（水下始終優先）。"
-L.OPT_SAFE_FLYING_DISMOUNT = "安全飛行下坐騎"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "防止在空中誤按 SwiftMount 快捷鍵或 /mount 而墜落。"
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

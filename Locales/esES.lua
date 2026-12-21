@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "Quitar montura predeterminada"
 
 L.ERR_IN_COMBAT = "No puedes invocar una montura en combate."
 L.ERR_NO_USABLE_MOUNT = "No se ha encontrado ninguna montura utilizable."
-L.ERR_FLYING_PROTECTED = "Desmontar bloqueado en vuelo (Desmontar seguro en vuelo está activado)."
 L.ERR_OPEN_OPTIONS_COMBAT = "No se pueden abrir las opciones del addon en combate."
 L.OPTIONS_UNAVAILABLE = "Las opciones del addon no están disponibles en este estado del cliente."
 L.MSG_DEFAULT_SET = "Montura predeterminada establecida en %s."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "Montura predeterminada para la cuenta"
 L.OPT_ACCOUNT_DEFAULT_TT = "Comparte tu montura predeterminada entre todos tus personajes en lugar de guardarla por personaje."
 L.OPT_PREFER_AQUATIC = "Preferir monturas acuáticas en el agua"
 L.OPT_PREFER_AQUATIC_TT = "Prefiere monturas acuáticas al nadar en la superficie (siempre se prefieren sumergido)."
-L.OPT_SAFE_FLYING_DISMOUNT = "Desmontar seguro en vuelo"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "Impide que tu tecla de SwiftMount y /mount desmonten mientras estás en el aire."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

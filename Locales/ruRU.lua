@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "Убрать из по умолчанию"
 
 L.ERR_IN_COMBAT = "Нельзя призвать транспорт в бою."
 L.ERR_NO_USABLE_MOUNT = "Подходящий транспорт не найден."
-L.ERR_FLYING_PROTECTED = "Спешивание в полёте заблокировано (активно безопасное спешивание)."
 L.ERR_OPEN_OPTIONS_COMBAT = "Нельзя открыть настройки аддона в бою."
 L.OPTIONS_UNAVAILABLE = "Настройки аддона недоступны в текущем состоянии клиента."
 L.MSG_DEFAULT_SET = "Транспорт по умолчанию: %s."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "Общий транспорт по умолчанию"
 L.OPT_ACCOUNT_DEFAULT_TT = "Использовать один транспорт по умолчанию на всех персонажей вместо сохранения отдельно для каждого."
 L.OPT_PREFER_AQUATIC = "Предпочитать водный транспорт в воде"
 L.OPT_PREFER_AQUATIC_TT = "Выбирать водный транспорт при плавании на поверхности (под водой — всегда)."
-L.OPT_SAFE_FLYING_DISMOUNT = "Безопасное спешивание в полёте"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "Запрещает клавише SwiftMount и команде /mount спешивать персонажа в воздухе."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

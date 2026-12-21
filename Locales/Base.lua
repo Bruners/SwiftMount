@@ -29,7 +29,6 @@ local L = {
     -- Status and error messages
     ERR_IN_COMBAT = "Cannot summon a mount while in combat.",
     ERR_NO_USABLE_MOUNT = "No usable mount found.",
-    ERR_FLYING_PROTECTED = "Dismount blocked while flying (Safe Flying Dismount is enabled).",
     ERR_OPEN_OPTIONS_COMBAT = "Cannot open addon options while in combat.",
     OPTIONS_UNAVAILABLE = "Addon options are unavailable in this client state.",
     MSG_DEFAULT_SET = "Default mount set to %s.",
@@ -43,8 +42,6 @@ local L = {
     OPT_ACCOUNT_DEFAULT_TT = "Share your Default Mount across all characters instead of saving it per character.",
     OPT_PREFER_AQUATIC = "Prefer aquatic mounts in water",
     OPT_PREFER_AQUATIC_TT = "Prefer swimming mounts when swimming on the surface (always preferred when submerged).",
-    OPT_SAFE_FLYING_DISMOUNT = "Safe flying dismount",
-    OPT_SAFE_FLYING_DISMOUNT_TT = "Prevent your SwiftMount keybind and /mount from dismounting while airborne.",
 }
 
 setmetatable(L, {

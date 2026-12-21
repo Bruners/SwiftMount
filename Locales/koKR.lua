@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "기본 탈것 해제"
 
 L.ERR_IN_COMBAT = "전투 중에는 탈것을 소환할 수 없습니다."
 L.ERR_NO_USABLE_MOUNT = "사용할 수 있는 탈것을 찾을 수 없습니다."
-L.ERR_FLYING_PROTECTED = "비행 중 내리기가 차단되었습니다 (안전한 비행 내리기 활성화됨)."
 L.ERR_OPEN_OPTIONS_COMBAT = "전투 중에는 애드온 설정을 열 수 없습니다."
 L.OPTIONS_UNAVAILABLE = "현재 클라이언트 상태에서는 애드온 설정을 사용할 수 없습니다."
 L.MSG_DEFAULT_SET = "기본 탈것이 %s(으)로 설정되었습니다."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "계정 공용 기본 탈것"
 L.OPT_ACCOUNT_DEFAULT_TT = "기본 탈것을 캐릭터별로 저장하지 않고 모든 캐릭터가 공유합니다."
 L.OPT_PREFER_AQUATIC = "물에서 수중 탈것 우선"
 L.OPT_PREFER_AQUATIC_TT = "수면에서 헤엄칠 때 수중 탈것을 우선합니다 (잠수 시에는 항상 우선)."
-L.OPT_SAFE_FLYING_DISMOUNT = "안전한 비행 내리기"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "공중에 떠 있을 때 SwiftMount 단축키와 /mount로 내리는 것을 방지합니다."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

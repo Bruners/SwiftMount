@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "Rimuovi cavalcatura predefinita"
 
 L.ERR_IN_COMBAT = "Impossibile evocare una cavalcatura in combattimento."
 L.ERR_NO_USABLE_MOUNT = "Nessuna cavalcatura utilizzabile trovata."
-L.ERR_FLYING_PROTECTED = "Discesa bloccata in volo (Discesa sicura in volo è attiva)."
 L.ERR_OPEN_OPTIONS_COMBAT = "Impossibile aprire le opzioni dell'addon in combattimento."
 L.OPTIONS_UNAVAILABLE = "Le opzioni dell'addon non sono disponibili in questo stato del client."
 L.MSG_DEFAULT_SET = "Cavalcatura predefinita impostata su %s."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "Cavalcatura predefinita per account"
 L.OPT_ACCOUNT_DEFAULT_TT = "Condivide la cavalcatura predefinita tra tutti i personaggi invece di salvarla per personaggio."
 L.OPT_PREFER_AQUATIC = "Preferisci cavalcature acquatiche in acqua"
 L.OPT_PREFER_AQUATIC_TT = "Preferisce cavalcature acquatiche nuotando in superficie (sempre preferite sott'acqua)."
-L.OPT_SAFE_FLYING_DISMOUNT = "Discesa sicura in volo"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "Impedisce al tasto di SwiftMount e a /mount di farti scendere mentre sei in aria."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

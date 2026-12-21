@@ -28,7 +28,6 @@ L.MENU_CLEAR_DEFAULT = "Limpar montaria padrão"
 
 L.ERR_IN_COMBAT = "Não é possível evocar uma montaria em combate."
 L.ERR_NO_USABLE_MOUNT = "Nenhuma montaria utilizável encontrada."
-L.ERR_FLYING_PROTECTED = "Desmontar bloqueado em voo (Desmontar seguro em voo está ativado)."
 L.ERR_OPEN_OPTIONS_COMBAT = "Não é possível abrir as opções do addon em combate."
 L.OPTIONS_UNAVAILABLE = "As opções do addon não estão disponíveis neste estado do cliente."
 L.MSG_DEFAULT_SET = "Montaria padrão definida para %s."
@@ -41,7 +40,5 @@ L.OPT_ACCOUNT_DEFAULT = "Montaria padrão da conta"
 L.OPT_ACCOUNT_DEFAULT_TT = "Compartilha sua montaria padrão entre todos os personagens em vez de salvar por personagem."
 L.OPT_PREFER_AQUATIC = "Preferir montarias aquáticas na água"
 L.OPT_PREFER_AQUATIC_TT = "Prefere montarias aquáticas ao nadar na superfície (sempre preferidas submerso)."
-L.OPT_SAFE_FLYING_DISMOUNT = "Desmontar seguro em voo"
-L.OPT_SAFE_FLYING_DISMOUNT_TT = "Impede que seu atalho do SwiftMount e /mount desmontem enquanto estiver voando."
 
 _G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
