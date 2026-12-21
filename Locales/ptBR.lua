@@ -1,0 +1,47 @@
+local _, ns = ...
+if GetLocale() ~= "ptBR" then return end
+
+-- AI-assisted Brazilian Portuguese (ptBR) overrides (unreviewed); remaining keys fall back to Base.lua (enUS).
+local L = ns.L
+
+L.BINDING_SUMMON = "Evocar montaria / desmontar"
+
+L.SET_DEFAULT = "Definir padrão"
+L.CLEAR_DEFAULT = "Limpar padrão"
+L.SET_DEFAULT_TOOLTIP = "Define a montaria selecionada como padrão no SwiftMount."
+L.CLEAR_DEFAULT_TOOLTIP = "Remove esta montaria como padrão e volta a usar montarias mais rápidas aleatórias."
+L.DEFAULT_OVERRIDE_HINT = "Segure Shift ao pressionar sua tecla de montaria ou use /mount random para evocar uma montaria rápida aleatória."
+L.DEFAULT_BADGE_TOOLTIP = "Montaria padrão do SwiftMount"
+
+L.KEYBIND_LABEL = "Atalho: %s"
+L.KEYBIND_UNBOUND = "Não vinculado"
+L.KEYBIND_PRESS_KEY = "Pressione... (Esc cancela)"
+L.KEYBIND_TOOLTIP = "Clique para vincular uma tecla ao SwiftMount."
+L.KEYBIND_CLEAR_HINT = "Clique com o botão direito para limpar este atalho."
+L.KEYBIND_COMBAT_LOCKED = "Não é possível alterar atalhos em combate."
+L.KEYBIND_BOUND_MSG = "Tecla do SwiftMount vinculada a %s."
+L.KEYBIND_UNBOUND_MSG = "Atalho do SwiftMount limpo."
+L.KEYBIND_CONFLICT_MSG = "Substituiu o atalho anterior de %s."
+
+L.MENU_SET_DEFAULT = "Definir como montaria padrão"
+L.MENU_CLEAR_DEFAULT = "Limpar montaria padrão"
+
+L.ERR_IN_COMBAT = "Não é possível evocar uma montaria em combate."
+L.ERR_NO_USABLE_MOUNT = "Nenhuma montaria utilizável encontrada."
+L.ERR_FLYING_PROTECTED = "Desmontar bloqueado em voo (Desmontar seguro em voo está ativado)."
+L.ERR_OPEN_OPTIONS_COMBAT = "Não é possível abrir as opções do addon em combate."
+L.OPTIONS_UNAVAILABLE = "As opções do addon não estão disponíveis neste estado do cliente."
+L.MSG_DEFAULT_SET = "Montaria padrão definida para %s."
+L.MSG_DEFAULT_CLEARED = "Montaria padrão limpa. Usando montarias mais rápidas aleatórias."
+L.MSG_HELP = "Uso: /mount [random|clear|options|help] — Evoca a montaria padrão ou a mais rápida aleatória, ou desmonta. Segure Shift para aleatória."
+
+L.OPT_PREFER_FASTEST = "Preferir montarias mais rápidas"
+L.OPT_PREFER_FASTEST_TT = "Escolhe apenas entre as montarias mais rápidas disponíveis conforme sua perícia de montaria."
+L.OPT_ACCOUNT_DEFAULT = "Montaria padrão da conta"
+L.OPT_ACCOUNT_DEFAULT_TT = "Compartilha sua montaria padrão entre todos os personagens em vez de salvar por personagem."
+L.OPT_PREFER_AQUATIC = "Preferir montarias aquáticas na água"
+L.OPT_PREFER_AQUATIC_TT = "Prefere montarias aquáticas ao nadar na superfície (sempre preferidas submerso)."
+L.OPT_SAFE_FLYING_DISMOUNT = "Desmontar seguro em voo"
+L.OPT_SAFE_FLYING_DISMOUNT_TT = "Impede que seu atalho do SwiftMount e /mount desmontem enquanto estiver voando."
+
+_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

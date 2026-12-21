@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="SWIFTMOUNT_SUMMON" header="SWIFTMOUNT" category="ADDONS">
+        SwiftMount_Summon()
+    </Binding>
+</Bindings>

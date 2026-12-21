@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: SwiftMount
+## Notes: Lightweight random fastest mount keybinding, /mount command, and Mount Journal default mount & keybind controls for WoW Forever.
+## Notes-deDE: Leichtgewichtige Tastenbelegung für zufällige schnellste Reittiere, /mount-Befehl sowie Standardreittier- und Tastenbelegungs-Steuerung im Reittierführer für WoW Forever.
+## Notes-esES: Atajo ligero para invocar una montura rápida aleatoria, comando /mount y controles de montura predeterminada y tecla en la Guía de monturas para WoW Forever.
+## Notes-esMX: Atajo ligero para invocar una montura rápida aleatoria, comando /mount y controles de montura predeterminada y tecla en la Guía de monturas para WoW Forever.
+## Notes-frFR: Raccourci léger pour invoquer une monture rapide aléatoire, commande /mount et contrôles de monture par défaut et de raccourci dans le codex des montures pour WoW Forever.
+## Notes-itIT: Tasto leggero per evocare una cavalcatura veloce casuale, comando /mount e controlli per cavalcatura predefinita e tasto nel Registro Cavalcature per WoW Forever.
+## Notes-koKR: WoW Forever용 가장 빠른 무작위 탈것 단축키, /mount 명령어 및 탈것 도감 내 기본 탈것·단축키 설정 애드온입니다.
+## Notes-ptBR: Atalho leve para evocar uma montaria rápida aleatória, comando /mount e controles de montaria padrão e tecla no Guia de Montarias para WoW Forever.
+## Notes-ruRU: Лёгкая клавиша для призыва случайного самого быстрого транспорта, команда /mount и управление транспортом по умолчанию и клавишей в коллекции для WoW Forever.
+## Notes-zhCN: 适用于 WoW Forever 的轻量级随机最快坐骑快捷键、/mount 命令以及坐骑日志默认坐骑和快捷键控制插件。
+## Notes-zhTW: 適用於 WoW Forever 的輕量級隨機最快坐騎快捷鍵、/mount 指令以及坐騎日誌預設坐騎與快捷鍵控制插件。
+## Author: Lasse Brun
+## Version: @project-version@
+## SavedVariables: SwiftMountDB
+## SavedVariablesPerCharacter: SwiftMountCharDB
+## X-Category: Mounts
+
+Locales\Base.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\koKR.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Core.lua
+MountJournalUI.lua
+Options.lua

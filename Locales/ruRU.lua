@@ -1,0 +1,47 @@
+local _, ns = ...
+if GetLocale() ~= "ruRU" then return end
+
+-- AI-assisted Russian (ruRU) overrides (unreviewed); remaining keys fall back to Base.lua (enUS).
+local L = ns.L
+
+L.BINDING_SUMMON = "Призвать транспорт / спешиться"
+
+L.SET_DEFAULT = "По умолчанию"
+L.CLEAR_DEFAULT = "Сбросить"
+L.SET_DEFAULT_TOOLTIP = "Назначить выбранный транспорт транспортом по умолчанию в SwiftMount."
+L.CLEAR_DEFAULT_TOOLTIP = "Убрать транспорт по умолчанию и вернуться к случайному выбору самого быстрого транспорта."
+L.DEFAULT_OVERRIDE_HINT = "Удерживайте Shift при нажатии клавиши или введите /mount random для призыва случайного самого быстрого транспорта."
+L.DEFAULT_BADGE_TOOLTIP = "Транспорт по умолчанию (SwiftMount)"
+
+L.KEYBIND_LABEL = "Клавиша: %s"
+L.KEYBIND_UNBOUND = "Не назначена"
+L.KEYBIND_PRESS_KEY = "Нажмите... (Esc — отмена)"
+L.KEYBIND_TOOLTIP = "Нажмите, чтобы назначить клавишу для SwiftMount."
+L.KEYBIND_CLEAR_HINT = "ПКМ — очистить назначение клавиши."
+L.KEYBIND_COMBAT_LOCKED = "Нельзя изменять назначения клавиш в бою."
+L.KEYBIND_BOUND_MSG = "Клавиша SwiftMount назначена на %s."
+L.KEYBIND_UNBOUND_MSG = "Назначение клавиши SwiftMount сброшено."
+L.KEYBIND_CONFLICT_MSG = "Предыдущее назначение для %s заменено."
+
+L.MENU_SET_DEFAULT = "Назначить по умолчанию"
+L.MENU_CLEAR_DEFAULT = "Убрать из по умолчанию"
+
+L.ERR_IN_COMBAT = "Нельзя призвать транспорт в бою."
+L.ERR_NO_USABLE_MOUNT = "Подходящий транспорт не найден."
+L.ERR_FLYING_PROTECTED = "Спешивание в полёте заблокировано (активно безопасное спешивание)."
+L.ERR_OPEN_OPTIONS_COMBAT = "Нельзя открыть настройки аддона в бою."
+L.OPTIONS_UNAVAILABLE = "Настройки аддона недоступны в текущем состоянии клиента."
+L.MSG_DEFAULT_SET = "Транспорт по умолчанию: %s."
+L.MSG_DEFAULT_CLEARED = "Транспорт по умолчанию сброшен. Используется случайный самый быстрый."
+L.MSG_HELP = "Использование: /mount [random|clear|options|help] — Призывает транспорт по умолчанию или самый быстрый случайный, либо спешивает. Shift — случайный."
+
+L.OPT_PREFER_FASTEST = "Предпочитать самый быстрый транспорт"
+L.OPT_PREFER_FASTEST_TT = "Выбирать только среди транспорта с максимальной скоростью для вашего навыка верховой езды."
+L.OPT_ACCOUNT_DEFAULT = "Общий транспорт по умолчанию"
+L.OPT_ACCOUNT_DEFAULT_TT = "Использовать один транспорт по умолчанию на всех персонажей вместо сохранения отдельно для каждого."
+L.OPT_PREFER_AQUATIC = "Предпочитать водный транспорт в воде"
+L.OPT_PREFER_AQUATIC_TT = "Выбирать водный транспорт при плавании на поверхности (под водой — всегда)."
+L.OPT_SAFE_FLYING_DISMOUNT = "Безопасное спешивание в полёте"
+L.OPT_SAFE_FLYING_DISMOUNT_TT = "Запрещает клавише SwiftMount и команде /mount спешивать персонажа в воздухе."
+
+_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

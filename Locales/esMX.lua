@@ -1,0 +1,47 @@
+local _, ns = ...
+if GetLocale() ~= "esMX" then return end
+
+-- AI-assisted Latin American Spanish (esMX) overrides (unreviewed); remaining keys fall back to Base.lua (enUS).
+local L = ns.L
+
+L.BINDING_SUMMON = "Invocar montura / desmontar"
+
+L.SET_DEFAULT = "Predeterminar"
+L.CLEAR_DEFAULT = "Quitar predet."
+L.SET_DEFAULT_TOOLTIP = "Establece la montura seleccionada como predeterminada para SwiftMount."
+L.CLEAR_DEFAULT_TOOLTIP = "Quita esta montura como predeterminada y regresa a monturas más rápidas aleatorias."
+L.DEFAULT_OVERRIDE_HINT = "Mantén Shift al presionar tu tecla de montura o usa /mount random para invocar una montura rápida aleatoria."
+L.DEFAULT_BADGE_TOOLTIP = "Montura predeterminada de SwiftMount"
+
+L.KEYBIND_LABEL = "Tecla: %s"
+L.KEYBIND_UNBOUND = "Sin asignar"
+L.KEYBIND_PRESS_KEY = "Presiona una tecla... (Esc cancela)"
+L.KEYBIND_TOOLTIP = "Haz clic para asignar una tecla a SwiftMount."
+L.KEYBIND_CLEAR_HINT = "Clic derecho para borrar este atajo."
+L.KEYBIND_COMBAT_LOCKED = "No se pueden cambiar los atajos en combate."
+L.KEYBIND_BOUND_MSG = "Tecla de SwiftMount asignada a %s."
+L.KEYBIND_UNBOUND_MSG = "Atajo de SwiftMount borrado."
+L.KEYBIND_CONFLICT_MSG = "Se reemplazó el atajo anterior de %s."
+
+L.MENU_SET_DEFAULT = "Establecer como predeterminada"
+L.MENU_CLEAR_DEFAULT = "Quitar montura predeterminada"
+
+L.ERR_IN_COMBAT = "No puedes invocar una montura en combate."
+L.ERR_NO_USABLE_MOUNT = "No se encontró ninguna montura utilizable."
+L.ERR_FLYING_PROTECTED = "Desmontar bloqueado en vuelo (Desmontar seguro al volar está activado)."
+L.ERR_OPEN_OPTIONS_COMBAT = "No se pueden abrir las opciones del addon en combate."
+L.OPTIONS_UNAVAILABLE = "Las opciones del addon no están disponibles en este estado del cliente."
+L.MSG_DEFAULT_SET = "Montura predeterminada establecida en %s."
+L.MSG_DEFAULT_CLEARED = "Montura predeterminada borrada. Usando monturas más rápidas aleatorias."
+L.MSG_HELP = "Uso: /mount [random|clear|options|help] — Invoca la montura predeterminada o la más rápida aleatoria, o desmonta. Mantén Shift para aleatoria."
+
+L.OPT_PREFER_FASTEST = "Preferir monturas más rápidas"
+L.OPT_PREFER_FASTEST_TT = "Elige solo entre las monturas con la mayor velocidad disponible según tu equitación."
+L.OPT_ACCOUNT_DEFAULT = "Montura predeterminada de cuenta"
+L.OPT_ACCOUNT_DEFAULT_TT = "Comparte tu montura predeterminada entre todos los personajes en lugar de guardarla por personaje."
+L.OPT_PREFER_AQUATIC = "Preferir monturas acuáticas en el agua"
+L.OPT_PREFER_AQUATIC_TT = "Prefiere monturas acuáticas al nadar en la superficie (siempre bajo el agua)."
+L.OPT_SAFE_FLYING_DISMOUNT = "Desmontar seguro al volar"
+L.OPT_SAFE_FLYING_DISMOUNT_TT = "Evita que tu tecla de SwiftMount y /mount desmonten mientras estás en el aire."
+
+_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON

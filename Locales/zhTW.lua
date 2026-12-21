@@ -1,0 +1,47 @@
+local _, ns = ...
+if GetLocale() ~= "zhTW" then return end
+
+-- AI-assisted Traditional Chinese (zhTW) overrides (unreviewed); remaining keys fall back to Base.lua (enUS).
+local L = ns.L
+
+L.BINDING_SUMMON = "召喚坐騎 / 下馬"
+
+L.SET_DEFAULT = "設為預設"
+L.CLEAR_DEFAULT = "清除預設"
+L.SET_DEFAULT_TOOLTIP = "將所選坐騎設為 SwiftMount 的預設坐騎。"
+L.CLEAR_DEFAULT_TOOLTIP = "取消此坐騎的預設設定，恢復隨機召喚最快坐騎。"
+L.DEFAULT_OVERRIDE_HINT = "按下快捷鍵時按住 Shift 或輸入 /mount random 可隨機召喚最快坐騎。"
+L.DEFAULT_BADGE_TOOLTIP = "SwiftMount 預設坐騎"
+
+L.KEYBIND_LABEL = "快捷鍵: %s"
+L.KEYBIND_UNBOUND = "未綁定"
+L.KEYBIND_PRESS_KEY = "請按鍵... (Esc 取消)"
+L.KEYBIND_TOOLTIP = "點擊為 SwiftMount 綁定快捷鍵。"
+L.KEYBIND_CLEAR_HINT = "右鍵點擊以清除此快捷鍵。"
+L.KEYBIND_COMBAT_LOCKED = "戰鬥中無法變更快捷鍵。"
+L.KEYBIND_BOUND_MSG = "SwiftMount 快捷鍵已綁定為 %s。"
+L.KEYBIND_UNBOUND_MSG = "SwiftMount 快捷鍵已清除。"
+L.KEYBIND_CONFLICT_MSG = "已取代 %s 的原有快捷鍵。"
+
+L.MENU_SET_DEFAULT = "設為預設坐騎"
+L.MENU_CLEAR_DEFAULT = "清除預設坐騎"
+
+L.ERR_IN_COMBAT = "戰鬥中無法召喚坐騎。"
+L.ERR_NO_USABLE_MOUNT = "找不到可用的坐騎。"
+L.ERR_FLYING_PROTECTED = "飛行時已阻止下坐騎（已啟用安全飛行下坐騎）。"
+L.ERR_OPEN_OPTIONS_COMBAT = "戰鬥中無法開啟插件選項。"
+L.OPTIONS_UNAVAILABLE = "目前用戶端狀態下插件選項不可用。"
+L.MSG_DEFAULT_SET = "預設坐騎已設為 %s。"
+L.MSG_DEFAULT_CLEARED = "預設坐騎已清除，正在使用隨機最快坐騎。"
+L.MSG_HELP = "用法: /mount [random|clear|options|help] — 召喚預設或隨機最快坐騎，或下坐騎。按住 Shift 可強制隨機。"
+
+L.OPT_PREFER_FASTEST = "優先選擇最快坐騎"
+L.OPT_PREFER_FASTEST_TT = "僅從符合你目前騎術等級的最快坐騎中隨機選擇。"
+L.OPT_ACCOUNT_DEFAULT = "帳號共用預設坐騎"
+L.OPT_ACCOUNT_DEFAULT_TT = "在所有角色間共用預設坐騎，而非依角色個別儲存。"
+L.OPT_PREFER_AQUATIC = "水中優先水生坐騎"
+L.OPT_PREFER_AQUATIC_TT = "在水面游泳時優先選擇水生坐騎（水下始終優先）。"
+L.OPT_SAFE_FLYING_DISMOUNT = "安全飛行下坐騎"
+L.OPT_SAFE_FLYING_DISMOUNT_TT = "防止在空中誤按 SwiftMount 快捷鍵或 /mount 而墜落。"
+
+_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
