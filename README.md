@@ -22,7 +22,7 @@ One-button fastest mount, default mount, and Mount Journal keybind for WoW Forev
 SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 - **One key to mount or dismount** — bind `SwiftMount -> Summon Mount / Dismount` in WoW's Keybindings UI or directly inside the Mount Journal.
 - **Smart fastest-mount selection** — detects your riding skill and learned riding spells, filters to your fastest usable mounts, avoids repeating your last mount, picks aquatic mounts in water, and avoids underwater-only/turtle mounts on dry land.
-- **Default Mount + Shift override** — set a favorite default mount per character or account-wide. Hold `Shift` on your keybind or run `/mount random` anytime to summon a random fastest mount instead.
+- **Default Mount + `/mount random`** — set a default mount per character or opt in to the shared account-wide default without overwriting it on alts. Run `/mount random` anytime to summon a random fastest mount instead.
 - **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, subtle cyan star badge, synced **Prefer Favorites** checkbox reusing Blizzard's native Favorites, and combat-safe inline keybind button.
 - **Clean built-in Options** — `Options -> AddOns -> SwiftMount` with no external libraries required.
 
@@ -30,7 +30,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 
 ## Features
 - **Keybinding:** `SwiftMount` -> `Summon Mount / Dismount` in WoW's default Keybindings UI (`AddOns` category).
-- **Default Mount & Shift Override:** Summons your Default Mount when set; otherwise picks randomly among your fastest usable mounts. Hold `Shift` on the keybind or run `/mount random` to force a random fastest mount.
+- **Default Mount:** Summons your Default Mount when set; otherwise picks randomly among your fastest usable mounts. Run `/mount random` (or `/swiftmount random`) to force a random fastest mount. The **Account-wide default mount** toggle is saved per character so alts can opt out and set their own default without overwriting the shared account default.
 - **Speed & Environment Awareness:** Evaluates riding skill rank (`C_SkillInfo.GetSkillLineInfoByID(762)`) and known riding spells (`C_SpellBook.IsSpellKnown`), parses mount spell descriptions/tooltips (guarded against secret values), prefers aquatic mounts in water, and avoids underwater-only/turtle mounts on land.
 - **Cache Freshness:** Invalidates cached mount profiles on `SKILL_LINES_CHANGED`, `SPELLS_CHANGED`, `COMPANION_LEARNED`, `COMPANION_UNLEARNED`, and `NEW_MOUNT_ADDED`.
 - **Native Favorites Support:** Reuses Blizzard's built-in Mount Journal Favorites (no separate window/interface). Star mounts via right-click -> *Set Favorite*; random selection picks from your fastest usable favorites when enabled, seamlessly falling back to all fastest usable mounts if none match.

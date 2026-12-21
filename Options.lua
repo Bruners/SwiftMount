@@ -51,7 +51,7 @@ function ns.RegisterOptions()
         category,
         "SwiftMount_USE_ACCOUNT_DEFAULT",
         "useAccountDefault",
-        SwiftMountDB,
+        SwiftMountCharDB,
         Settings.VarType.Boolean,
         L.OPT_ACCOUNT_DEFAULT,
         false

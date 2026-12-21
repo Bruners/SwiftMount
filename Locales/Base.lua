@@ -9,7 +9,7 @@ local L = {
     CLEAR_DEFAULT = "Clear Default",
     SET_DEFAULT_TOOLTIP = "Set the selected mount as your default mount for SwiftMount.",
     CLEAR_DEFAULT_TOOLTIP = "Remove this mount as your default mount and return to random fastest mounts.",
-    DEFAULT_OVERRIDE_HINT = "Hold Shift while pressing your mount key or use /mount random to summon a random fastest mount.",
+    DEFAULT_OVERRIDE_HINT = "Use /mount random to summon a random fastest mount even when a Default Mount is set.",
     PREFER_FAVORITES_SHORT = "Prefer Favorites",
     FAVORITES_JOURNAL_HINT = "Right-click any mount in the Mount Journal and select Set Favorite to build your favorite pool.",
 
@@ -34,7 +34,7 @@ local L = {
     OPTIONS_UNAVAILABLE = "Addon options are unavailable in this client state.",
     MSG_DEFAULT_SET = "Default mount set to %s.",
     MSG_DEFAULT_CLEARED = "Default mount cleared. Using random fastest mounts.",
-    MSG_HELP = "Usage: /mount [random|clear|options|help] — Mounts default or random fastest mount, or dismounts. Hold Shift on keybind for random.",
+    MSG_HELP = "Usage: /mount [random|clear|options|help] — Mounts default or random fastest mount, or dismounts.",
 
     -- Settings panel
     OPT_PREFER_FASTEST = "Prefer fastest mounts",
@@ -42,7 +42,7 @@ local L = {
     OPT_PREFER_FAVORITES = "Prefer favorite mounts",
     OPT_PREFER_FAVORITES_TT = "Randomly summon from your fastest usable favorite mounts in the Mount Journal (falls back to all fastest mounts if none are favorited).",
     OPT_ACCOUNT_DEFAULT = "Account-wide default mount",
-    OPT_ACCOUNT_DEFAULT_TT = "Share your Default Mount across all characters instead of saving it per character.",
+    OPT_ACCOUNT_DEFAULT_TT = "Use the shared account-wide Default Mount on this character. Uncheck to set a character-specific default without overwriting the account default.",
     OPT_PREFER_AQUATIC = "Prefer aquatic mounts in water",
     OPT_PREFER_AQUATIC_TT = "Prefer swimming mounts when swimming on the surface (always preferred when submerged).",
 }

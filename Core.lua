@@ -1,7 +1,7 @@
 local addonName, ns = ...
 local L = ns.L
 
-local CURRENT_SCHEMA = 2
+local CURRENT_SCHEMA = 3
 local RIDING_SKILL_ID = 762
 local BINDING_ACTION = "SWIFTMOUNT_SUMMON"
 ns.BINDING_ACTION = BINDING_ACTION
@@ -70,9 +70,6 @@ local function InitSavedVariables()
         if SwiftMountDB.preferFastest == nil then
             SwiftMountDB.preferFastest = true
         end
-        if SwiftMountDB.useAccountDefault == nil then
-            SwiftMountDB.useAccountDefault = false
-        end
         if SwiftMountDB.preferAquaticInWater == nil then
             SwiftMountDB.preferAquaticInWater = true
         end
@@ -91,11 +88,20 @@ local function InitSavedVariables()
     if charVer < 1 then
         -- defaultMountID intentionally remains nil until the user sets one.
     end
+    if charVer < 3 then
+        if SwiftMountCharDB.useAccountDefault == nil then
+            if type(SwiftMountDB.useAccountDefault) == "boolean" then
+                SwiftMountCharDB.useAccountDefault = SwiftMountDB.useAccountDefault
+            else
+                SwiftMountCharDB.useAccountDefault = false
+            end
+        end
+    end
     SwiftMountCharDB.schemaVersion = CURRENT_SCHEMA
 end
 
 local function GetDefaultStore()
-    if SwiftMountDB and SwiftMountDB.useAccountDefault then
+    if SwiftMountCharDB and SwiftMountCharDB.useAccountDefault then
         return SwiftMountDB
     end
     return SwiftMountCharDB
@@ -161,21 +167,6 @@ local function EnsureCollectedMounts()
     end
     collectedMountsDirty = false
     return collectedMounts
-end
-
-local function IsShiftPartOfBinding()
-    if not GetBindingKey then
-        return false
-    end
-    local ctx = C_KeyBindings and C_KeyBindings.GetBindingContextForAction and C_KeyBindings.GetBindingContextForAction(BINDING_ACTION) or nil
-    local key1, key2 = GetBindingKey(BINDING_ACTION, nil, ctx)
-    if key1 and string.find(key1, "SHIFT-", 1, true) then
-        return true
-    end
-    if key2 and string.find(key2, "SHIFT-", 1, true) then
-        return true
-    end
-    return false
 end
 
 -- Determines the player's highest learned ground speed from Riding skill rank
@@ -431,7 +422,7 @@ function ns.SummonMount(forceRandom)
         return
     end
 
-    local wantRandom = forceRandom or (IsShiftKeyDown and IsShiftKeyDown() and not IsShiftPartOfBinding())
+    local wantRandom = forceRandom == true
     local inWater = (IsSubmerged and IsSubmerged())
         or (SwiftMountDB and SwiftMountDB.preferAquaticInWater and IsSwimming and IsSwimming())
 
