@@ -85,14 +85,14 @@ All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/B
    - Open the CurseForge author dashboard and create a new **World of Warcraft** addon named **SwiftMount Forever**.
    - Paste the summary/description above, upload `assets/logo.png` as the project logo, set primary category **Companions** (optional secondary: **Miscellaneous** and/or **Action Bars**), and select the **BSD** license.
    - Upload the initial release ZIP (`SwiftMount-1.0.0.zip`) for moderation so the project goes live.
-2. **Optional TOC Project ID:**
-   - After creation, copy your numeric Project ID and add `## X-Curse-Project-ID: <id>` to `SwiftMount.toc`.
+2. **Project ID (configured):**
+   - `SwiftMount.toc` includes `## X-Curse-Project-ID: 1892298`.
 3. **Automatic GitHub Webhook Packaging:**
    - Connect your GitHub repository in CurseForge project settings and pick **Tags only** (plain tags like `v1.0.0` publish as Release; `v1.0.0-beta1` as Beta; `v1.0.0-alpha1` as Alpha).
    - Generate a CurseForge author API token (`https://www.curseforge.com/account/api-tokens`).
    - Add a GitHub push webhook (`Settings -> Webhooks -> Add webhook`) pointing to:
      ```text
-     https://www.curseforge.com/api/projects/{projectID}/package?token={token}
+     https://www.curseforge.com/api/projects/1892298/package?token={token}
      ```
    - Never commit tokens or paste full webhook URLs in issues, READMEs, or screenshots.
 4. **Release & Verify:**

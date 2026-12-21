@@ -17,6 +17,7 @@
 ## SavedVariablesPerCharacter: SwiftMountCharDB
 ## X-Category: Companions
 ## X-License: BSD-3-Clause
+## X-Curse-Project-ID: 1892298
 
 Locales\Base.lua
 Locales\deDE.lua
