@@ -16,7 +16,7 @@ Lightweight, zero-dependency World of Warcraft Forever addon (`SwiftMount`) that
 ## CurseForge Listing Copy
 
 **Summary:**  
-One-button fastest mount, default mount, and Mount Journal keybind for WoW Forever — zero dependencies.
+One-button smart mount for WoW Forever: summons your default or fastest favorite/random mount, switches to aquatic mounts in water, and lives right in the Mount Journal.
 
 **Description:**  
 SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
@@ -83,7 +83,7 @@ All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/B
 
 1. **Create the project on CurseForge:**
    - Open the CurseForge author dashboard and create a new **World of Warcraft** addon named **SwiftMount Forever**.
-   - Paste the summary/description above, upload `assets/logo.png` as the project logo, set primary category **Companions** (optional secondary: **Miscellaneous** and/or **Action Bars**), and choose a license.
+   - Paste the summary/description above, upload `assets/logo.png` as the project logo, set primary category **Companions** (optional secondary: **Miscellaneous** and/or **Action Bars**), and select the **BSD** license.
    - Upload the initial release ZIP (`SwiftMount-1.0.0.zip`) for moderation so the project goes live.
 2. **Optional TOC Project ID:**
    - After creation, copy your numeric Project ID and add `## X-Curse-Project-ID: <id>` to `SwiftMount.toc`.
@@ -99,3 +99,7 @@ All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/B
    - Tag and push `v1.0.0` (do **not** also configure a separate CI upload workflow for the same tag).
    - Verify the resulting file in CurseForge **Files** (game version, channel, review status).
    - Download the built ZIP and inspect it with `tar -tf SwiftMount-1.0.0.zip` to confirm a top-level `SwiftMount/` folder, exact filename casing, and substituted `## Version:`.
+
+## License
+
+This project is licensed under the **BSD 3-Clause License** — see [LICENSE](LICENSE) for details.

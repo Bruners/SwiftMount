@@ -16,6 +16,7 @@
 ## SavedVariables: SwiftMountDB
 ## SavedVariablesPerCharacter: SwiftMountCharDB
 ## X-Category: Companions
+## X-License: BSD-3-Clause
 
 Locales\Base.lua
 Locales\deDE.lua
