@@ -10,7 +10,6 @@ local L = {
     SET_DEFAULT_TOOLTIP = "Set the selected mount as your default mount for SwiftMount.",
     CLEAR_DEFAULT_TOOLTIP = "Remove this mount as your default mount and return to random fastest mounts.",
     DEFAULT_OVERRIDE_HINT = "Hold Shift while pressing your mount key or use /mount random to summon a random fastest mount.",
-    DEFAULT_BADGE_TOOLTIP = "SwiftMount Default Mount",
 
     KEYBIND_LABEL = "Mount Key: %s",
     KEYBIND_UNBOUND = "Not Bound",

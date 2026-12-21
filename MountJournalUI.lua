@@ -108,24 +108,6 @@ local function HandleCapturedInput(btn, rawInput)
     end
 end
 
-local function StartListening(btn)
-    if InCombatLockdown and InCombatLockdown() then
-        ns.Print(L.KEYBIND_COMBAT_LOCKED)
-        return
-    end
-    btn.isListening = true
-    btn:SetText(L.KEYBIND_PRESS_KEY)
-    btn:LockHighlight()
-    btn:EnableKeyboard(true)
-    if btn.EnableGamePadButton then
-        btn:EnableGamePadButton(true)
-    end
-    btn:EnableMouseWheel(true)
-    if btn.SetPropagateKeyboardInput then
-        btn:SetPropagateKeyboardInput(false)
-    end
-end
-
 local function FitButtonWidth(btn, minWidth, maxWidth)
     if not btn then
         return
@@ -138,6 +120,25 @@ local function FitButtonWidth(btn, minWidth, maxWidth)
         desired = maxWidth
     end
     btn:SetWidth(desired)
+end
+
+local function StartListening(btn)
+    if InCombatLockdown and InCombatLockdown() then
+        ns.Print(L.KEYBIND_COMBAT_LOCKED)
+        return
+    end
+    btn.isListening = true
+    btn:SetText(L.KEYBIND_PRESS_KEY)
+    FitButtonWidth(btn, 196, 240)
+    btn:LockHighlight()
+    btn:EnableKeyboard(true)
+    if btn.EnableGamePadButton then
+        btn:EnableGamePadButton(true)
+    end
+    btn:EnableMouseWheel(true)
+    if btn.SetPropagateKeyboardInput then
+        btn:SetPropagateKeyboardInput(false)
+    end
 end
 
 function ns.RefreshKeybindButton()
@@ -321,7 +322,9 @@ local function CreateMountJournalButtons()
 
     keybindButton:SetScript("OnClick", function(self, buttonName)
         if self.isListening then
-            if buttonName ~= "LeftButton" and buttonName ~= "RightButton" then
+            if buttonName == "RightButton" then
+                StopListening(self)
+            elseif buttonName ~= "LeftButton" then
                 HandleCapturedInput(self, buttonName)
             end
             return
@@ -398,11 +401,11 @@ end
 
 function ns.TryHookMountJournal()
     if initialized then
-        return
+        return true
     end
     local isLoaded = C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("Blizzard_Collections")
     if not isLoaded or not MountJournal then
-        return
+        return false
     end
 
     initialized = true
@@ -426,4 +429,5 @@ function ns.TryHookMountJournal()
     end
 
     ns.RefreshMountJournalUI()
+    return true
 end

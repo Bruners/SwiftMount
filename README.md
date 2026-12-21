@@ -37,14 +37,14 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
   - `Set Default` / `Clear Default` button next to the Mount button (auto-sized for translated labels).
   - Right-click context menu option (`Set as Default Mount` / `Clear Default Mount`).
   - Subtle cyan star badge on the Default Mount row (non-interactive overlay).
-  - Inline `Mount Key` capture button in the top-right header (left-click to bind keyboard/mouse/gamepad/wheel, `Esc` cancels, right-click clears; automatically cancels on hide or combat; auto-sized for translated labels).
+  - Inline `Mount Key` capture button in the top-right header (left-click to bind keyboard/mouse/gamepad/wheel, `Esc` or right-click cancels while capturing, right-click clears when idle; automatically cancels on hide or combat; auto-sized for translated labels).
 - **Options:** Built-in `Options -> AddOns -> SwiftMount` panel:
   - Prefer fastest mounts
   - Account-wide default mount
   - Prefer aquatic mounts in water
 
 ## Slash Commands
-- `/mount` — Dismount if mounted, else summon Default Mount or random fastest mount.
+- `/mount` (or `/swiftmount`) — Dismount if mounted, else summon Default Mount or random fastest mount.
 - `/mount random` (or `/mount r`) — Force a random fastest usable mount.
 - `/mount clear` — Clear the active Default Mount.
 - `/mount options` (or `/mount config`) — Open SwiftMount settings (out of combat).
@@ -54,17 +54,17 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 
 | Locale | Language | File | Keys | Review Status |
 |---|---|---|---|---|
-| `enUS` | English (base) | `Locales/Base.lua` | 32/32 | Base fallback catalog |
-| `deDE` | German | `Locales/deDE.lua` | 31/31 | AI-assisted / unreviewed |
-| `esES` | Spanish (EU) | `Locales/esES.lua` | 31/31 | AI-assisted / unreviewed |
-| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 31/31 | AI-assisted / unreviewed |
-| `frFR` | French | `Locales/frFR.lua` | 31/31 | AI-assisted / unreviewed |
-| `itIT` | Italian | `Locales/itIT.lua` | 31/31 | AI-assisted / unreviewed |
-| `koKR` | Korean | `Locales/koKR.lua` | 31/31 | AI-assisted / unreviewed |
-| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 31/31 | AI-assisted / unreviewed |
-| `ruRU` | Russian | `Locales/ruRU.lua` | 31/31 | AI-assisted / unreviewed |
-| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 31/31 | AI-assisted / unreviewed |
-| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 31/31 | AI-assisted / unreviewed |
+| `enUS` | English (base) | `Locales/Base.lua` | 31/31 | Base fallback catalog |
+| `deDE` | German | `Locales/deDE.lua` | 30/30 | AI-assisted / unreviewed |
+| `esES` | Spanish (EU) | `Locales/esES.lua` | 30/30 | AI-assisted / unreviewed |
+| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 30/30 | AI-assisted / unreviewed |
+| `frFR` | French | `Locales/frFR.lua` | 30/30 | AI-assisted / unreviewed |
+| `itIT` | Italian | `Locales/itIT.lua` | 30/30 | AI-assisted / unreviewed |
+| `koKR` | Korean | `Locales/koKR.lua` | 30/30 | AI-assisted / unreviewed |
+| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 30/30 | AI-assisted / unreviewed |
+| `ruRU` | Russian | `Locales/ruRU.lua` | 30/30 | AI-assisted / unreviewed |
+| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 30/30 | AI-assisted / unreviewed |
+| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 30/30 | AI-assisted / unreviewed |
 
 All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/Base.lua`. Contributions and native-speaker wording reviews are welcome.
 

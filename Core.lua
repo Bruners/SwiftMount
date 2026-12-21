@@ -33,7 +33,19 @@ local KNOWN_FIXED_GROUND_SPELLS = {
     [23161] = 100, -- Warlock Dreadsteed
 }
 
+local WipeTable = wipe or function(t)
+    for k in pairs(t) do
+        t[k] = nil
+    end
+end
+
 local mountProfileCache = {}
+local collectedMounts = {}
+local collectedMountsDirty = true
+local aquaticBest = {}
+local groundBest = {}
+local groundFallbackBest = {}
+local randomPool = {}
 ns.lastSummonedMountID = nil
 
 local function IsSecret(value)
@@ -116,10 +128,45 @@ function ns.ClearDefaultMountID()
     end
 end
 
-function ns.InvalidateMountCache()
-    for key in pairs(mountProfileCache) do
-        mountProfileCache[key] = nil
+function ns.InvalidateCollectedMounts()
+    collectedMountsDirty = true
+end
+
+local function EnsureCollectedMounts()
+    if not collectedMountsDirty then
+        return collectedMounts
     end
+    WipeTable(collectedMounts)
+    if C_MountJournal and C_MountJournal.GetMountIDs and C_MountJournal.GetMountInfoByID then
+        local mountIDs = C_MountJournal.GetMountIDs()
+        for i = 1, #mountIDs do
+            local mountID = mountIDs[i]
+            local name, spellID, _, _, _, _, _, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(mountID)
+            if name and isCollected and not shouldHideOnChar then
+                collectedMounts[#collectedMounts + 1] = {
+                    mountID = mountID,
+                    spellID = spellID,
+                }
+            end
+        end
+    end
+    collectedMountsDirty = false
+    return collectedMounts
+end
+
+local function IsShiftPartOfBinding()
+    if not GetBindingKey then
+        return false
+    end
+    local ctx = C_KeyBindings and C_KeyBindings.GetBindingContextForAction and C_KeyBindings.GetBindingContextForAction(BINDING_ACTION) or nil
+    local key1, key2 = GetBindingKey(BINDING_ACTION, nil, ctx)
+    if key1 and string.find(key1, "SHIFT-", 1, true) then
+        return true
+    end
+    if key2 and string.find(key2, "SHIFT-", 1, true) then
+        return true
+    end
+    return false
 end
 
 -- Determines the player's highest learned ground speed from Riding skill rank
@@ -283,43 +330,55 @@ local function GetEffectiveGroundSpeed(profile, maxGround)
     return maxGround
 end
 
-local function FilterFastest(bucket)
-    if #bucket <= 1 or not (SwiftMountDB and SwiftMountDB.preferFastest) then
-        return bucket
+local function AddCandidate(bucket, bestScore, mountID, score, preferFastest)
+    if not preferFastest then
+        bucket[#bucket + 1] = mountID
+        return bestScore
     end
-    local bestSpeed = -1
-    for i = 1, #bucket do
-        if bucket[i].score > bestSpeed then
-            bestSpeed = bucket[i].score
-        end
+    if score > bestScore then
+        WipeTable(bucket)
+        bucket[1] = mountID
+        return score
+    elseif score == bestScore then
+        bucket[#bucket + 1] = mountID
     end
-    local fastest = {}
-    for i = 1, #bucket do
-        if bucket[i].score == bestSpeed then
-            fastest[#fastest + 1] = bucket[i]
-        end
-    end
-    return fastest
+    return bestScore
 end
 
 local function PickRandomAvoidingRepeat(candidates)
-    if #candidates == 0 then
+    local count = #candidates
+    if count == 0 then
         return nil
     end
-    if #candidates == 1 then
-        return candidates[1].mountID
+    if count == 1 then
+        return candidates[1]
     end
 
-    local pool = {}
-    for i = 1, #candidates do
-        if candidates[i].mountID ~= ns.lastSummonedMountID then
-            pool[#pool + 1] = candidates[i].mountID
+    WipeTable(randomPool)
+    local lastID = ns.lastSummonedMountID
+    for i = 1, count do
+        local mountID = candidates[i]
+        if mountID ~= lastID then
+            randomPool[#randomPool + 1] = mountID
         end
     end
-    if #pool == 0 then
-        return candidates[math.random(1, #candidates)].mountID
+    if #randomPool == 0 then
+        return candidates[math.random(1, count)]
     end
-    return pool[math.random(1, #pool)]
+    return randomPool[math.random(1, #randomPool)]
+end
+
+local function IsDefaultMountAquatic()
+    local defaultID = ns.GetDefaultMountID()
+    if not defaultID or not (C_MountJournal and C_MountJournal.GetMountInfoByID) then
+        return false
+    end
+    local name, spellID, _, _, _, _, _, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(defaultID)
+    if not name or not isCollected or shouldHideOnChar then
+        return false
+    end
+    local profile = ns.GetMountProfile(defaultID, spellID)
+    return profile.isAquatic == true
 end
 
 local function TrySummonDefaultMount()
@@ -363,64 +422,76 @@ function ns.SummonMount(forceRandom)
         return
     end
 
-    local wantRandom = forceRandom or (IsShiftKeyDown and IsShiftKeyDown())
-    if not wantRandom then
+    local wantRandom = forceRandom or (IsShiftKeyDown and IsShiftKeyDown() and not IsShiftPartOfBinding())
+    local inWater = (IsSubmerged and IsSubmerged())
+        or (SwiftMountDB and SwiftMountDB.preferAquaticInWater and IsSwimming and IsSwimming())
+
+    if not wantRandom and not inWater then
         if TrySummonDefaultMount() then
             return
         end
     end
 
+    local preferFastest = SwiftMountDB and SwiftMountDB.preferFastest == true
     local maxGround = ns.GetPlayerRidingSpeeds()
-    local mountIDs = C_MountJournal.GetMountIDs()
-    local aquatic = {}
-    local ground = {}
-    local groundFallback = {}
+    local owned = EnsureCollectedMounts()
+    local checkUsability = C_MountJournal.GetMountUsabilityByID
 
-    for i = 1, #mountIDs do
-        local mountID = mountIDs[i]
-        local name, spellID, _, _, _, _, _, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(mountID)
-        if name and isCollected and not shouldHideOnChar then
-            local isUsable = true
-            if C_MountJournal.GetMountUsabilityByID then
-                isUsable = C_MountJournal.GetMountUsabilityByID(mountID, true)
+    WipeTable(aquaticBest)
+    WipeTable(groundBest)
+    WipeTable(groundFallbackBest)
+    local bestAquaticScore = -1
+    local bestGroundScore = -1
+    local bestFallbackScore = -1
+
+    for i = 1, #owned do
+        local entry = owned[i]
+        local mountID = entry.mountID
+        local isUsable = true
+        if checkUsability then
+            isUsable = checkUsability(mountID, true)
+        end
+        if isUsable then
+            local profile = ns.GetMountProfile(mountID, entry.spellID)
+            local groundSpeed = GetEffectiveGroundSpeed(profile, maxGround)
+
+            if profile.isAquatic then
+                local aquaticScore = profile.isTurtle and 60 or 100
+                bestAquaticScore = AddCandidate(aquaticBest, bestAquaticScore, mountID, aquaticScore, preferFastest)
             end
-            if isUsable then
-                local profile = ns.GetMountProfile(mountID, spellID)
-                local groundSpeed = GetEffectiveGroundSpeed(profile, maxGround)
-
-                if profile.isAquatic then
-                    aquatic[#aquatic + 1] = { mountID = mountID, score = profile.isTurtle and 60 or 100 }
-                end
-                if not profile.isUnderwaterOnly then
-                    if profile.isTurtle then
-                        groundFallback[#groundFallback + 1] = { mountID = mountID, score = groundSpeed }
-                    else
-                        ground[#ground + 1] = { mountID = mountID, score = groundSpeed }
-                    end
+            if not profile.isUnderwaterOnly then
+                if profile.isTurtle then
+                    bestFallbackScore = AddCandidate(groundFallbackBest, bestFallbackScore, mountID, groundSpeed, preferFastest)
+                else
+                    bestGroundScore = AddCandidate(groundBest, bestGroundScore, mountID, groundSpeed, preferFastest)
                 end
             end
         end
     end
 
-    local inWater = (IsSubmerged and IsSubmerged())
-        or (SwiftMountDB and SwiftMountDB.preferAquaticInWater and IsSwimming and IsSwimming())
-
     local activeBucket
-    if inWater and #aquatic > 0 then
-        activeBucket = aquatic
-    elseif #ground > 0 then
-        activeBucket = ground
-    elseif #groundFallback > 0 then
-        activeBucket = groundFallback
-    elseif #aquatic > 0 then
-        activeBucket = aquatic
+    if inWater and #aquaticBest > 0 then
+        if not wantRandom and IsDefaultMountAquatic() and TrySummonDefaultMount() then
+            return
+        end
+        activeBucket = aquaticBest
     else
-        ns.Print(L.ERR_NO_USABLE_MOUNT)
-        return
+        if not wantRandom and TrySummonDefaultMount() then
+            return
+        end
+        if #groundBest > 0 then
+            activeBucket = groundBest
+        elseif #groundFallbackBest > 0 then
+            activeBucket = groundFallbackBest
+        elseif #aquaticBest > 0 then
+            activeBucket = aquaticBest
+        else
+            ns.Print(L.ERR_NO_USABLE_MOUNT)
+            return
+        end
     end
 
-    local candidates = FilterFastest(activeBucket)
-    local chosenID = PickRandomAvoidingRepeat(candidates)
+    local chosenID = PickRandomAvoidingRepeat(activeBucket)
     if not chosenID then
         ns.Print(L.ERR_NO_USABLE_MOUNT)
         return
@@ -445,6 +516,7 @@ local function TrimLower(msg)
 end
 
 SLASH_SWIFTMOUNT1 = "/mount"
+SLASH_SWIFTMOUNT2 = "/swiftmount"
 SlashCmdList.SWIFTMOUNT = function(msg)
     local cmd = TrimLower(msg)
     if cmd == "" then
@@ -468,33 +540,35 @@ SlashCmdList.SWIFTMOUNT = function(msg)
     end
 end
 
+local addonLoaded = false
 local eventFrame = CreateFrame("Frame")
 eventFrame:RegisterEvent("ADDON_LOADED")
-eventFrame:RegisterEvent("SKILL_LINES_CHANGED")
-eventFrame:RegisterEvent("SPELLS_CHANGED")
 eventFrame:RegisterEvent("COMPANION_LEARNED")
 eventFrame:RegisterEvent("COMPANION_UNLEARNED")
 eventFrame:RegisterEvent("NEW_MOUNT_ADDED")
-eventFrame:SetScript("OnEvent", function(_, event, arg1)
+eventFrame:SetScript("OnEvent", function(self, event, arg1)
     if event == "ADDON_LOADED" then
+        local hooked = false
         if arg1 == addonName then
+            addonLoaded = true
             InitSavedVariables()
             if ns.RegisterOptions then
                 ns.RegisterOptions()
             end
             if ns.TryHookMountJournal then
-                ns.TryHookMountJournal()
+                hooked = ns.TryHookMountJournal()
             end
         elseif arg1 == "Blizzard_Collections" then
             if ns.TryHookMountJournal then
-                ns.TryHookMountJournal()
+                hooked = ns.TryHookMountJournal()
             end
         end
-    elseif event == "SKILL_LINES_CHANGED"
-        or event == "SPELLS_CHANGED"
-        or event == "COMPANION_LEARNED"
+        if addonLoaded and hooked then
+            self:UnregisterEvent("ADDON_LOADED")
+        end
+    elseif event == "COMPANION_LEARNED"
         or event == "COMPANION_UNLEARNED"
         or event == "NEW_MOUNT_ADDED" then
-        ns.InvalidateMountCache()
+        ns.InvalidateCollectedMounts()
     end
 end)

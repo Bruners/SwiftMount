@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "Limpar padrão"
 L.SET_DEFAULT_TOOLTIP = "Define a montaria selecionada como padrão no SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Remove esta montaria como padrão e volta a usar montarias mais rápidas aleatórias."
 L.DEFAULT_OVERRIDE_HINT = "Segure Shift ao pressionar sua tecla de montaria ou use /mount random para evocar uma montaria rápida aleatória."
-L.DEFAULT_BADGE_TOOLTIP = "Montaria padrão do SwiftMount"
 
 L.KEYBIND_LABEL = "Atalho: %s"
 L.KEYBIND_UNBOUND = "Não vinculado"

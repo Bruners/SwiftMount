@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "Retirer défaut"
 L.SET_DEFAULT_TOOLTIP = "Définir la monture sélectionnée comme monture par défaut pour SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Retirer cette monture par défaut et revenir aux montures les plus rapides aléatoires."
 L.DEFAULT_OVERRIDE_HINT = "Maintenez Maj en appuyant sur votre raccourci ou utilisez /mount random pour invoquer une monture rapide aléatoire."
-L.DEFAULT_BADGE_TOOLTIP = "Monture par défaut SwiftMount"
 
 L.KEYBIND_LABEL = "Touche : %s"
 L.KEYBIND_UNBOUND = "Non lié"

@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "Quitar predet."
 L.SET_DEFAULT_TOOLTIP = "Establece la montura seleccionada como predeterminada para SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Quita esta montura como predeterminada y regresa a monturas más rápidas aleatorias."
 L.DEFAULT_OVERRIDE_HINT = "Mantén Shift al presionar tu tecla de montura o usa /mount random para invocar una montura rápida aleatoria."
-L.DEFAULT_BADGE_TOOLTIP = "Montura predeterminada de SwiftMount"
 
 L.KEYBIND_LABEL = "Tecla: %s"
 L.KEYBIND_UNBOUND = "Sin asignar"

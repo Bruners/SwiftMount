@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "Rimuovi predef."
 L.SET_DEFAULT_TOOLTIP = "Imposta la cavalcatura selezionata come predefinita per SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Rimuove questa cavalcatura predefinita e torna alle cavalcature più veloci casuali."
 L.DEFAULT_OVERRIDE_HINT = "Tieni premuto Maiusc con il tasto assegnato o usa /mount random per evocare una cavalcatura veloce casuale."
-L.DEFAULT_BADGE_TOOLTIP = "Cavalcatura predefinita di SwiftMount"
 
 L.KEYBIND_LABEL = "Tasto: %s"
 L.KEYBIND_UNBOUND = "Non assegnato"

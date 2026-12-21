@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "清除默认"
 L.SET_DEFAULT_TOOLTIP = "将所选坐骑设为 SwiftMount 的默认坐骑。"
 L.CLEAR_DEFAULT_TOOLTIP = "取消此坐骑的默认设置，恢复随机召唤最快坐骑。"
 L.DEFAULT_OVERRIDE_HINT = "按下快捷键时按住 Shift 或输入 /mount random 可随机召唤最快坐骑。"
-L.DEFAULT_BADGE_TOOLTIP = "SwiftMount 默认坐骑"
 
 L.KEYBIND_LABEL = "快捷键: %s"
 L.KEYBIND_UNBOUND = "未绑定"

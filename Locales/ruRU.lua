@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "Сбросить"
 L.SET_DEFAULT_TOOLTIP = "Назначить выбранный транспорт транспортом по умолчанию в SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Убрать транспорт по умолчанию и вернуться к случайному выбору самого быстрого транспорта."
 L.DEFAULT_OVERRIDE_HINT = "Удерживайте Shift при нажатии клавиши или введите /mount random для призыва случайного самого быстрого транспорта."
-L.DEFAULT_BADGE_TOOLTIP = "Транспорт по умолчанию (SwiftMount)"
 
 L.KEYBIND_LABEL = "Клавиша: %s"
 L.KEYBIND_UNBOUND = "Не назначена"

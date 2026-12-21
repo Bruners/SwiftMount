@@ -11,7 +11,6 @@ L.CLEAR_DEFAULT = "Standard löschen"
 L.SET_DEFAULT_TOOLTIP = "Das ausgewählte Reittier als Standardreittier für SwiftMount festlegen."
 L.CLEAR_DEFAULT_TOOLTIP = "Dieses Reittier als Standard entfernen und wieder zufällige schnellste Reittiere nutzen."
 L.DEFAULT_OVERRIDE_HINT = "Umschalt beim Tastendruck halten oder /mount random nutzen, um ein zufälliges schnellstes Reittier zu rufen."
-L.DEFAULT_BADGE_TOOLTIP = "SwiftMount-Standardreittier"
 
 L.KEYBIND_LABEL = "Reittier-Taste: %s"
 L.KEYBIND_UNBOUND = "Nicht belegt"
