@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "Retirer défaut"
 L.SET_DEFAULT_TOOLTIP = "Définir la monture sélectionnée comme monture par défaut pour SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Retirer cette monture par défaut et revenir aux montures les plus rapides aléatoires."
 L.DEFAULT_OVERRIDE_HINT = "Maintenez Maj en appuyant sur votre raccourci ou utilisez /mount random pour invoquer une monture rapide aléatoire."
+L.PREFER_FAVORITES_SHORT = "Favoris d'abord"
+L.FAVORITES_JOURNAL_HINT = "Faites un clic droit sur une monture dans le codex des montures et choisissez Définir comme favorite pour créer votre sélection."
 
 L.KEYBIND_LABEL = "Touche : %s"
 L.KEYBIND_UNBOUND = "Non lié"
@@ -35,6 +37,8 @@ L.MSG_HELP = "Utilisation : /mount [random|clear|options|help] — Invoque la mo
 
 L.OPT_PREFER_FASTEST = "Privilégier les montures les plus rapides"
 L.OPT_PREFER_FASTEST_TT = "Choisit uniquement parmi les montures les plus rapides selon votre compétence de monte."
+L.OPT_PREFER_FAVORITES = "Privilégier les montures favorites"
+L.OPT_PREFER_FAVORITES_TT = "Invoque aléatoirement parmi vos montures favorites les plus rapides et utilisables (utilise toutes les montures si aucun favori)."
 L.OPT_ACCOUNT_DEFAULT = "Monture par défaut du compte"
 L.OPT_ACCOUNT_DEFAULT_TT = "Partage votre monture par défaut entre tous vos personnages au lieu de la sauvegarder par personnage."
 L.OPT_PREFER_AQUATIC = "Privilégier les montures aquatiques dans l'eau"

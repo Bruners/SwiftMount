@@ -1,7 +1,7 @@
 local addonName, ns = ...
 local L = ns.L
 
-local CURRENT_SCHEMA = 1
+local CURRENT_SCHEMA = 2
 local RIDING_SKILL_ID = 762
 local BINDING_ACTION = "SWIFTMOUNT_SUMMON"
 ns.BINDING_ACTION = BINDING_ACTION
@@ -45,6 +45,9 @@ local collectedMountsDirty = true
 local aquaticBest = {}
 local groundBest = {}
 local groundFallbackBest = {}
+local favAquaticBest = {}
+local favGroundBest = {}
+local favGroundFallbackBest = {}
 local randomPool = {}
 ns.lastSummonedMountID = nil
 
@@ -72,6 +75,11 @@ local function InitSavedVariables()
         end
         if SwiftMountDB.preferAquaticInWater == nil then
             SwiftMountDB.preferAquaticInWater = true
+        end
+    end
+    if acctVer < 2 then
+        if SwiftMountDB.preferFavorites == nil then
+            SwiftMountDB.preferFavorites = true
         end
     end
     SwiftMountDB.schemaVersion = CURRENT_SCHEMA
@@ -141,11 +149,12 @@ local function EnsureCollectedMounts()
         local mountIDs = C_MountJournal.GetMountIDs()
         for i = 1, #mountIDs do
             local mountID = mountIDs[i]
-            local name, spellID, _, _, _, _, _, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(mountID)
+            local name, spellID, _, _, _, _, isFavorite, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(mountID)
             if name and isCollected and not shouldHideOnChar then
                 collectedMounts[#collectedMounts + 1] = {
                     mountID = mountID,
                     spellID = spellID,
+                    isFavorite = isFavorite == true,
                 }
             end
         end
@@ -433,6 +442,7 @@ function ns.SummonMount(forceRandom)
     end
 
     local preferFastest = SwiftMountDB and SwiftMountDB.preferFastest == true
+    local preferFavorites = SwiftMountDB and SwiftMountDB.preferFavorites == true
     local maxGround = ns.GetPlayerRidingSpeeds()
     local owned = EnsureCollectedMounts()
     local checkUsability = C_MountJournal.GetMountUsabilityByID
@@ -440,9 +450,15 @@ function ns.SummonMount(forceRandom)
     WipeTable(aquaticBest)
     WipeTable(groundBest)
     WipeTable(groundFallbackBest)
+    WipeTable(favAquaticBest)
+    WipeTable(favGroundBest)
+    WipeTable(favGroundFallbackBest)
     local bestAquaticScore = -1
     local bestGroundScore = -1
     local bestFallbackScore = -1
+    local bestFavAquaticScore = -1
+    local bestFavGroundScore = -1
+    local bestFavFallbackScore = -1
 
     for i = 1, #owned do
         local entry = owned[i]
@@ -454,16 +470,26 @@ function ns.SummonMount(forceRandom)
         if isUsable then
             local profile = ns.GetMountProfile(mountID, entry.spellID)
             local groundSpeed = GetEffectiveGroundSpeed(profile, maxGround)
+            local isFav = preferFavorites and entry.isFavorite
 
             if profile.isAquatic then
                 local aquaticScore = profile.isTurtle and 60 or 100
                 bestAquaticScore = AddCandidate(aquaticBest, bestAquaticScore, mountID, aquaticScore, preferFastest)
+                if isFav then
+                    bestFavAquaticScore = AddCandidate(favAquaticBest, bestFavAquaticScore, mountID, aquaticScore, preferFastest)
+                end
             end
             if not profile.isUnderwaterOnly then
                 if profile.isTurtle then
                     bestFallbackScore = AddCandidate(groundFallbackBest, bestFallbackScore, mountID, groundSpeed, preferFastest)
+                    if isFav then
+                        bestFavFallbackScore = AddCandidate(favGroundFallbackBest, bestFavFallbackScore, mountID, groundSpeed, preferFastest)
+                    end
                 else
                     bestGroundScore = AddCandidate(groundBest, bestGroundScore, mountID, groundSpeed, preferFastest)
+                    if isFav then
+                        bestFavGroundScore = AddCandidate(favGroundBest, bestFavGroundScore, mountID, groundSpeed, preferFastest)
+                    end
                 end
             end
         end
@@ -474,15 +500,25 @@ function ns.SummonMount(forceRandom)
         if not wantRandom and IsDefaultMountAquatic() and TrySummonDefaultMount() then
             return
         end
-        activeBucket = aquaticBest
+        if preferFavorites and #favAquaticBest > 0 then
+            activeBucket = favAquaticBest
+        else
+            activeBucket = aquaticBest
+        end
     else
         if not wantRandom and TrySummonDefaultMount() then
             return
         end
-        if #groundBest > 0 then
+        if preferFavorites and #favGroundBest > 0 then
+            activeBucket = favGroundBest
+        elseif #groundBest > 0 then
             activeBucket = groundBest
+        elseif preferFavorites and #favGroundFallbackBest > 0 then
+            activeBucket = favGroundFallbackBest
         elseif #groundFallbackBest > 0 then
             activeBucket = groundFallbackBest
+        elseif preferFavorites and #favAquaticBest > 0 then
+            activeBucket = favAquaticBest
         elseif #aquaticBest > 0 then
             activeBucket = aquaticBest
         else
@@ -546,6 +582,7 @@ eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("COMPANION_LEARNED")
 eventFrame:RegisterEvent("COMPANION_UNLEARNED")
 eventFrame:RegisterEvent("NEW_MOUNT_ADDED")
+eventFrame:RegisterEvent("MOUNT_JOURNAL_SEARCH_UPDATED")
 eventFrame:SetScript("OnEvent", function(self, event, arg1)
     if event == "ADDON_LOADED" then
         local hooked = false
@@ -568,7 +605,14 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
         end
     elseif event == "COMPANION_LEARNED"
         or event == "COMPANION_UNLEARNED"
-        or event == "NEW_MOUNT_ADDED" then
+        or event == "NEW_MOUNT_ADDED"
+        or event == "MOUNT_JOURNAL_SEARCH_UPDATED" then
         ns.InvalidateCollectedMounts()
     end
 end)
+
+if hooksecurefunc and C_MountJournal and type(C_MountJournal.SetIsFavorite) == "function" then
+    hooksecurefunc(C_MountJournal, "SetIsFavorite", function()
+        ns.InvalidateCollectedMounts()
+    end)
+end

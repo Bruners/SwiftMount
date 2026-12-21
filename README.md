@@ -23,7 +23,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 - **One key to mount or dismount** — bind `SwiftMount -> Summon Mount / Dismount` in WoW's Keybindings UI or directly inside the Mount Journal.
 - **Smart fastest-mount selection** — detects your riding skill and learned riding spells, filters to your fastest usable mounts, avoids repeating your last mount, picks aquatic mounts in water, and avoids underwater-only/turtle mounts on dry land.
 - **Default Mount + Shift override** — set a favorite default mount per character or account-wide. Hold `Shift` on your keybind or run `/mount random` anytime to summon a random fastest mount instead.
-- **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, subtle cyan star badge, and combat-safe inline keybind button.
+- **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, subtle cyan star badge, synced **Prefer Favorites** checkbox reusing Blizzard's native Favorites, and combat-safe inline keybind button.
 - **Clean built-in Options** — `Options -> AddOns -> SwiftMount` with no external libraries required.
 
 ---
@@ -33,13 +33,16 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 - **Default Mount & Shift Override:** Summons your Default Mount when set; otherwise picks randomly among your fastest usable mounts. Hold `Shift` on the keybind or run `/mount random` to force a random fastest mount.
 - **Speed & Environment Awareness:** Evaluates riding skill rank (`C_SkillInfo.GetSkillLineInfoByID(762)`) and known riding spells (`C_SpellBook.IsSpellKnown`), parses mount spell descriptions/tooltips (guarded against secret values), prefers aquatic mounts in water, and avoids underwater-only/turtle mounts on land.
 - **Cache Freshness:** Invalidates cached mount profiles on `SKILL_LINES_CHANGED`, `SPELLS_CHANGED`, `COMPANION_LEARNED`, `COMPANION_UNLEARNED`, and `NEW_MOUNT_ADDED`.
+- **Native Favorites Support:** Reuses Blizzard's built-in Mount Journal Favorites (no separate window/interface). Star mounts via right-click -> *Set Favorite*; random selection picks from your fastest usable favorites when enabled, seamlessly falling back to all fastest usable mounts if none match.
 - **Mount Journal Controls:**
   - `Set Default` / `Clear Default` button next to the Mount button (auto-sized for translated labels).
+  - Synced `Prefer Favorites` checkbox beside `Set Default` (kept in sync with `Options -> AddOns -> SwiftMount`).
   - Right-click context menu option (`Set as Default Mount` / `Clear Default Mount`).
   - Subtle cyan star badge on the Default Mount row (non-interactive overlay).
   - Inline `Mount Key` capture button in the top-right header (left-click to bind keyboard/mouse/gamepad/wheel, `Esc` or right-click cancels while capturing, right-click clears when idle; automatically cancels on hide or combat; auto-sized for translated labels).
 - **Options:** Built-in `Options -> AddOns -> SwiftMount` panel:
   - Prefer fastest mounts
+  - Prefer favorite mounts
   - Account-wide default mount
   - Prefer aquatic mounts in water
 
@@ -54,22 +57,22 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 
 | Locale | Language | File | Keys | Review Status |
 |---|---|---|---|---|
-| `enUS` | English (base) | `Locales/Base.lua` | 31/31 | Base fallback catalog |
-| `deDE` | German | `Locales/deDE.lua` | 30/30 | AI-assisted / unreviewed |
-| `esES` | Spanish (EU) | `Locales/esES.lua` | 30/30 | AI-assisted / unreviewed |
-| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 30/30 | AI-assisted / unreviewed |
-| `frFR` | French | `Locales/frFR.lua` | 30/30 | AI-assisted / unreviewed |
-| `itIT` | Italian | `Locales/itIT.lua` | 30/30 | AI-assisted / unreviewed |
-| `koKR` | Korean | `Locales/koKR.lua` | 30/30 | AI-assisted / unreviewed |
-| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 30/30 | AI-assisted / unreviewed |
-| `ruRU` | Russian | `Locales/ruRU.lua` | 30/30 | AI-assisted / unreviewed |
-| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 30/30 | AI-assisted / unreviewed |
-| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 30/30 | AI-assisted / unreviewed |
+| `enUS` | English (base) | `Locales/Base.lua` | 35/35 | Base fallback catalog |
+| `deDE` | German | `Locales/deDE.lua` | 34/34 | AI-assisted / unreviewed |
+| `esES` | Spanish (EU) | `Locales/esES.lua` | 34/34 | AI-assisted / unreviewed |
+| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 34/34 | AI-assisted / unreviewed |
+| `frFR` | French | `Locales/frFR.lua` | 34/34 | AI-assisted / unreviewed |
+| `itIT` | Italian | `Locales/itIT.lua` | 34/34 | AI-assisted / unreviewed |
+| `koKR` | Korean | `Locales/koKR.lua` | 34/34 | AI-assisted / unreviewed |
+| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 34/34 | AI-assisted / unreviewed |
+| `ruRU` | Russian | `Locales/ruRU.lua` | 34/34 | AI-assisted / unreviewed |
+| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 34/34 | AI-assisted / unreviewed |
+| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 34/34 | AI-assisted / unreviewed |
 
 All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/Base.lua`. Contributions and native-speaker wording reviews are welcome.
 
 ## Controller Notes
-- Both Mount Journal buttons register with `SmartNavigation_MarkFrameFocusable` when present.
+- Both Mount Journal buttons and the `Prefer Favorites` checkbox register with `SmartNavigation_MarkFrameFocusable` when present.
 - The Default Mount badge is a non-interactive texture so it never intercepts mouse or gamepad focus.
 - Keyboard/gamepad capture only activates while explicitly listening and releases on `Esc`, `OnHide`, or entering combat.
 - Physical gamepad hardware testing has **not** been run yet.
@@ -80,7 +83,7 @@ All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/B
 
 1. **Create the project on CurseForge:**
    - Open the CurseForge author dashboard and create a new **World of Warcraft** addon named **SwiftMount Forever**.
-   - Paste the summary/description above, upload `assets/logo.png` as the project logo, set category **Mounts**, and choose a license.
+   - Paste the summary/description above, upload `assets/logo.png` as the project logo, set primary category **Companions** (optional secondary: **Miscellaneous** and/or **Action Bars**), and choose a license.
    - Upload the initial release ZIP (`SwiftMount-1.0.0.zip`) for moderation so the project goes live.
 2. **Optional TOC Project ID:**
    - After creation, copy your numeric Project ID and add `## X-Curse-Project-ID: <id>` to `SwiftMount.toc`.

@@ -15,7 +15,7 @@
 ## Version: @project-version@
 ## SavedVariables: SwiftMountDB
 ## SavedVariablesPerCharacter: SwiftMountCharDB
-## X-Category: Mounts
+## X-Category: Companions
 
 Locales\Base.lua
 Locales\deDE.lua

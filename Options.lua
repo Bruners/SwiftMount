@@ -30,6 +30,23 @@ function ns.RegisterOptions()
     )
     Settings.CreateCheckbox(category, preferFastest, L.OPT_PREFER_FASTEST_TT)
 
+    local preferFavorites = Settings.RegisterAddOnSetting(
+        category,
+        "SwiftMount_PREFER_FAVORITES",
+        "preferFavorites",
+        SwiftMountDB,
+        Settings.VarType.Boolean,
+        L.OPT_PREFER_FAVORITES,
+        true
+    )
+    ns.preferFavoritesSetting = preferFavorites
+    preferFavorites:SetValueChangedCallback(function()
+        if ns.RefreshMountJournalUI then
+            ns.RefreshMountJournalUI()
+        end
+    end)
+    Settings.CreateCheckbox(category, preferFavorites, L.OPT_PREFER_FAVORITES_TT)
+
     local useAccountDefault = Settings.RegisterAddOnSetting(
         category,
         "SwiftMount_USE_ACCOUNT_DEFAULT",

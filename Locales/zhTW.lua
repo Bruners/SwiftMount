@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "清除預設"
 L.SET_DEFAULT_TOOLTIP = "將所選坐騎設為 SwiftMount 的預設坐騎。"
 L.CLEAR_DEFAULT_TOOLTIP = "取消此坐騎的預設設定，恢復隨機召喚最快坐騎。"
 L.DEFAULT_OVERRIDE_HINT = "按下快捷鍵時按住 Shift 或輸入 /mount random 可隨機召喚最快坐騎。"
+L.PREFER_FAVORITES_SHORT = "優先最愛"
+L.FAVORITES_JOURNAL_HINT = "在坐騎日誌中右鍵點擊任意坐騎並選擇設為最愛，即可建立你的最愛坐騎清單。"
 
 L.KEYBIND_LABEL = "快捷鍵: %s"
 L.KEYBIND_UNBOUND = "未綁定"
@@ -35,6 +37,8 @@ L.MSG_HELP = "用法: /mount [random|clear|options|help] — 召喚預設或隨�
 
 L.OPT_PREFER_FASTEST = "優先選擇最快坐騎"
 L.OPT_PREFER_FASTEST_TT = "僅從符合你目前騎術等級的最快坐騎中隨機選擇。"
+L.OPT_PREFER_FAVORITES = "優先最愛坐騎"
+L.OPT_PREFER_FAVORITES_TT = "隨機召喚坐騎日誌中最快且可用的最愛坐騎（若無可用最愛坐騎則回退至所有最快坐騎）。"
 L.OPT_ACCOUNT_DEFAULT = "帳號共用預設坐騎"
 L.OPT_ACCOUNT_DEFAULT_TT = "在所有角色間共用預設坐騎，而非依角色個別儲存。"
 L.OPT_PREFER_AQUATIC = "水中優先水生坐騎"

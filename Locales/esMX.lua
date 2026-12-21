@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "Quitar predet."
 L.SET_DEFAULT_TOOLTIP = "Establece la montura seleccionada como predeterminada para SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Quita esta montura como predeterminada y regresa a monturas más rápidas aleatorias."
 L.DEFAULT_OVERRIDE_HINT = "Mantén Shift al presionar tu tecla de montura o usa /mount random para invocar una montura rápida aleatoria."
+L.PREFER_FAVORITES_SHORT = "Preferir favoritas"
+L.FAVORITES_JOURNAL_HINT = "Haz clic derecho en cualquier montura en la Guía de monturas y elige Establecer como favorita para armar tu lista."
 
 L.KEYBIND_LABEL = "Tecla: %s"
 L.KEYBIND_UNBOUND = "Sin asignar"
@@ -35,6 +37,8 @@ L.MSG_HELP = "Uso: /mount [random|clear|options|help] — Invoca la montura pred
 
 L.OPT_PREFER_FASTEST = "Preferir monturas más rápidas"
 L.OPT_PREFER_FASTEST_TT = "Elige solo entre las monturas con la mayor velocidad disponible según tu equitación."
+L.OPT_PREFER_FAVORITES = "Preferir monturas favoritas"
+L.OPT_PREFER_FAVORITES_TT = "Invoca al azar entre tus monturas favoritas más rápidas y utilizables en la Guía de monturas (usa todas si no tienes favoritas)."
 L.OPT_ACCOUNT_DEFAULT = "Montura predeterminada de cuenta"
 L.OPT_ACCOUNT_DEFAULT_TT = "Comparte tu montura predeterminada entre todos los personajes en lugar de guardarla por personaje."
 L.OPT_PREFER_AQUATIC = "Preferir monturas acuáticas en el agua"

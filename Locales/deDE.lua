@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "Standard löschen"
 L.SET_DEFAULT_TOOLTIP = "Das ausgewählte Reittier als Standardreittier für SwiftMount festlegen."
 L.CLEAR_DEFAULT_TOOLTIP = "Dieses Reittier als Standard entfernen und wieder zufällige schnellste Reittiere nutzen."
 L.DEFAULT_OVERRIDE_HINT = "Umschalt beim Tastendruck halten oder /mount random nutzen, um ein zufälliges schnellstes Reittier zu rufen."
+L.PREFER_FAVORITES_SHORT = "Favoriten bevorzugen"
+L.FAVORITES_JOURNAL_HINT = "Rechtsklick auf ein Reittier im Reittierführer und „Als Favorit festlegen“ wählen, um deine Favoritenauswahl aufzubauen."
 
 L.KEYBIND_LABEL = "Reittier-Taste: %s"
 L.KEYBIND_UNBOUND = "Nicht belegt"
@@ -35,6 +37,8 @@ L.MSG_HELP = "Verwendung: /mount [random|clear|options|help] — Ruft das Standa
 
 L.OPT_PREFER_FASTEST = "Schnellste Reittiere bevorzugen"
 L.OPT_PREFER_FASTEST_TT = "Nur aus Reittieren mit der höchsten Geschwindigkeit entsprechend deiner Reitfertigkeit wählen."
+L.OPT_PREFER_FAVORITES = "Favorisierte Reittiere bevorzugen"
+L.OPT_PREFER_FAVORITES_TT = "Wählt zufällig aus deinen schnellsten nutzbaren Favoriten im Reittierführer (fällt auf alle schnellsten Reittiere zurück, falls keine markiert sind)."
 L.OPT_ACCOUNT_DEFAULT = "Accountweites Standardreittier"
 L.OPT_ACCOUNT_DEFAULT_TT = "Das Standardreittier für alle Charaktere teilen statt pro Charakter zu speichern."
 L.OPT_PREFER_AQUATIC = "Wasserreittiere im Wasser bevorzugen"

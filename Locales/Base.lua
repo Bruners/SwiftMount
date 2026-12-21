@@ -10,6 +10,8 @@ local L = {
     SET_DEFAULT_TOOLTIP = "Set the selected mount as your default mount for SwiftMount.",
     CLEAR_DEFAULT_TOOLTIP = "Remove this mount as your default mount and return to random fastest mounts.",
     DEFAULT_OVERRIDE_HINT = "Hold Shift while pressing your mount key or use /mount random to summon a random fastest mount.",
+    PREFER_FAVORITES_SHORT = "Prefer Favorites",
+    FAVORITES_JOURNAL_HINT = "Right-click any mount in the Mount Journal and select Set Favorite to build your favorite pool.",
 
     KEYBIND_LABEL = "Mount Key: %s",
     KEYBIND_UNBOUND = "Not Bound",
@@ -37,6 +39,8 @@ local L = {
     -- Settings panel
     OPT_PREFER_FASTEST = "Prefer fastest mounts",
     OPT_PREFER_FASTEST_TT = "Choose only from mounts tied for your fastest available speed based on your riding training.",
+    OPT_PREFER_FAVORITES = "Prefer favorite mounts",
+    OPT_PREFER_FAVORITES_TT = "Randomly summon from your fastest usable favorite mounts in the Mount Journal (falls back to all fastest mounts if none are favorited).",
     OPT_ACCOUNT_DEFAULT = "Account-wide default mount",
     OPT_ACCOUNT_DEFAULT_TT = "Share your Default Mount across all characters instead of saving it per character.",
     OPT_PREFER_AQUATIC = "Prefer aquatic mounts in water",

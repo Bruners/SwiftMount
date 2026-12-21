@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "Rimuovi predef."
 L.SET_DEFAULT_TOOLTIP = "Imposta la cavalcatura selezionata come predefinita per SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Rimuove questa cavalcatura predefinita e torna alle cavalcature più veloci casuali."
 L.DEFAULT_OVERRIDE_HINT = "Tieni premuto Maiusc con il tasto assegnato o usa /mount random per evocare una cavalcatura veloce casuale."
+L.PREFER_FAVORITES_SHORT = "Preferisci preferite"
+L.FAVORITES_JOURNAL_HINT = "Fai clic destro su qualsiasi cavalcatura nel Registro Cavalcature e scegli Imposta come preferita per creare il tuo gruppo."
 
 L.KEYBIND_LABEL = "Tasto: %s"
 L.KEYBIND_UNBOUND = "Non assegnato"
@@ -35,6 +37,8 @@ L.MSG_HELP = "Uso: /mount [random|clear|options|help] — Evoca la cavalcatura p
 
 L.OPT_PREFER_FASTEST = "Preferisci le cavalcature più veloci"
 L.OPT_PREFER_FASTEST_TT = "Sceglie solo tra le cavalcature più veloci disponibili in base alla tua abilità in sella."
+L.OPT_PREFER_FAVORITES = "Preferisci cavalcature preferite"
+L.OPT_PREFER_FAVORITES_TT = "Evoca casualmente tra le tue cavalcature preferite più veloci e utilizzabili nel Registro Cavalcature (altrimenti usa tutte le più veloci)."
 L.OPT_ACCOUNT_DEFAULT = "Cavalcatura predefinita per account"
 L.OPT_ACCOUNT_DEFAULT_TT = "Condivide la cavalcatura predefinita tra tutti i personaggi invece di salvarla per personaggio."
 L.OPT_PREFER_AQUATIC = "Preferisci cavalcature acquatiche in acqua"

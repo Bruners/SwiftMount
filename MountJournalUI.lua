@@ -3,6 +3,7 @@ local L = ns.L
 
 local initialized = false
 local setDefaultButton = nil
+local preferFavoritesCheck = nil
 local keybindButton = nil
 
 local function GetCurrentBindingContext()
@@ -205,8 +206,16 @@ local function UpdateListButtonBadge(button)
     button.SwiftMountDefaultBadge:SetShown(defaultID ~= nil and button.mountID == defaultID)
 end
 
+local function UpdatePreferFavoritesCheck()
+    if not preferFavoritesCheck then
+        return
+    end
+    preferFavoritesCheck:SetChecked(SwiftMountDB and SwiftMountDB.preferFavorites == true)
+end
+
 function ns.RefreshMountJournalUI()
     UpdateSetDefaultButton()
+    UpdatePreferFavoritesCheck()
     ns.RefreshKeybindButton()
     if MountJournal and MountJournal.ScrollBox and MountJournal.ScrollBox.ForEachFrame then
         MountJournal.ScrollBox:ForEachFrame(function(frame)
@@ -305,6 +314,49 @@ local function CreateMountJournalButtons()
         end
     end)
 
+    -- "Prefer Favorites" checkbox beside Set Default (reuses Blizzard's native Mount Journal favorites)
+    preferFavoritesCheck = CreateFrame("CheckButton", "SwiftMountPreferFavoritesCheckButton", MountJournal, "UICheckButtonTemplate")
+    preferFavoritesCheck:SetSize(24, 24)
+    preferFavoritesCheck:SetPoint("LEFT", setDefaultButton, "RIGHT", 10, 0)
+    local favLabel = preferFavoritesCheck.Text or preferFavoritesCheck.text
+    if not favLabel then
+        favLabel = preferFavoritesCheck:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        favLabel:SetPoint("LEFT", preferFavoritesCheck, "RIGHT", 2, 0)
+        preferFavoritesCheck.Text = favLabel
+    end
+    if favLabel.SetFontObject then
+        favLabel:SetFontObject("GameFontNormalSmall")
+    end
+    favLabel:SetText(L.PREFER_FAVORITES_SHORT)
+    local favLabelWidth = favLabel.GetStringWidth and favLabel:GetStringWidth() or 80
+    preferFavoritesCheck:SetHitRectInsets(0, -(math.ceil(favLabelWidth + 6)), 0, 0)
+    preferFavoritesCheck:SetScript("OnClick", function(self)
+        local checked = self:GetChecked() == true
+        if PlaySound and SOUNDKIT then
+            PlaySound(checked and SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON or SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_OFF)
+        end
+        if ns.preferFavoritesSetting and ns.preferFavoritesSetting.SetValue then
+            ns.preferFavoritesSetting:SetValue(checked)
+        elseif SwiftMountDB then
+            SwiftMountDB.preferFavorites = checked
+        end
+    end)
+    preferFavoritesCheck:SetScript("OnEnter", function(self)
+        if not GameTooltip then
+            return
+        end
+        GameTooltip:SetOwner(self, "ANCHOR_TOPLEFT")
+        GameTooltip:SetText(L.OPT_PREFER_FAVORITES, 1, 1, 1)
+        GameTooltip:AddLine(L.OPT_PREFER_FAVORITES_TT, nil, nil, nil, true)
+        GameTooltip:AddLine(L.FAVORITES_JOURNAL_HINT, 0.75, 0.85, 1.0, true)
+        GameTooltip:Show()
+    end)
+    preferFavoritesCheck:SetScript("OnLeave", function()
+        if GameTooltip then
+            GameTooltip:Hide()
+        end
+    end)
+
     -- Keybind capture button in MountJournal's empty TOPRIGHT header strip
     keybindButton = CreateFrame("Button", "SwiftMountKeybindButton", MountJournal, "UIPanelButtonTemplate")
     keybindButton:SetSize(196, 24)
@@ -393,9 +445,11 @@ local function CreateMountJournalButtons()
 
     if SmartNavigation_MarkFrameFocusable then
         SmartNavigation_MarkFrameFocusable(setDefaultButton)
+        SmartNavigation_MarkFrameFocusable(preferFavoritesCheck)
         SmartNavigation_MarkFrameFocusable(keybindButton)
     end
 
+    UpdatePreferFavoritesCheck()
     ns.RefreshKeybindButton()
 end
 

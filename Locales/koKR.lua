@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "기본 해제"
 L.SET_DEFAULT_TOOLTIP = "선택한 탈것을 SwiftMount의 기본 탈것으로 설정합니다."
 L.CLEAR_DEFAULT_TOOLTIP = "이 탈것을 기본 탈것에서 해제하고 가장 빠른 무작위 탈것으로 되돌립니다."
 L.DEFAULT_OVERRIDE_HINT = "Shift 키를 누른 채 단축키를 누르거나 /mount random을 입력하면 가장 빠른 무작위 탈것을 소환합니다."
+L.PREFER_FAVORITES_SHORT = "즐겨찾기 우선"
+L.FAVORITES_JOURNAL_HINT = "탈것 도감에서 탈것을 우클릭하고 즐겨찾기 설정을 선택해 목록을 구성하세요."
 
 L.KEYBIND_LABEL = "단축키: %s"
 L.KEYBIND_UNBOUND = "지정되지 않음"
@@ -35,6 +37,8 @@ L.MSG_HELP = "사용법: /mount [random|clear|options|help] — 기본 또는 �
 
 L.OPT_PREFER_FASTEST = "가장 빠른 탈것 우선"
 L.OPT_PREFER_FASTEST_TT = "현재 탑승 숙련도에서 가장 빠른 탈것들 중에서만 선택합니다."
+L.OPT_PREFER_FAVORITES = "즐겨찾기 탈것 우선"
+L.OPT_PREFER_FAVORITES_TT = "탈것 도감에서 즐겨찾기한 탈것 중 가장 빠르고 사용 가능한 탈것을 무작위로 소환합니다 (즐겨찾기가 없으면 전체에서 선택)."
 L.OPT_ACCOUNT_DEFAULT = "계정 공용 기본 탈것"
 L.OPT_ACCOUNT_DEFAULT_TT = "기본 탈것을 캐릭터별로 저장하지 않고 모든 캐릭터가 공유합니다."
 L.OPT_PREFER_AQUATIC = "물에서 수중 탈것 우선"

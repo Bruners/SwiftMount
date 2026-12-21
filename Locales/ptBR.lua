@@ -11,6 +11,8 @@ L.CLEAR_DEFAULT = "Limpar padrão"
 L.SET_DEFAULT_TOOLTIP = "Define a montaria selecionada como padrão no SwiftMount."
 L.CLEAR_DEFAULT_TOOLTIP = "Remove esta montaria como padrão e volta a usar montarias mais rápidas aleatórias."
 L.DEFAULT_OVERRIDE_HINT = "Segure Shift ao pressionar sua tecla de montaria ou use /mount random para evocar uma montaria rápida aleatória."
+L.PREFER_FAVORITES_SHORT = "Preferir favoritas"
+L.FAVORITES_JOURNAL_HINT = "Clique com o botão direito em qualquer montaria no Guia de Montarias e selecione Favoritar para montar sua lista."
 
 L.KEYBIND_LABEL = "Atalho: %s"
 L.KEYBIND_UNBOUND = "Não vinculado"
@@ -35,6 +37,8 @@ L.MSG_HELP = "Uso: /mount [random|clear|options|help] — Evoca a montaria padr�
 
 L.OPT_PREFER_FASTEST = "Preferir montarias mais rápidas"
 L.OPT_PREFER_FASTEST_TT = "Escolhe apenas entre as montarias mais rápidas disponíveis conforme sua perícia de montaria."
+L.OPT_PREFER_FAVORITES = "Preferir montarias favoritas"
+L.OPT_PREFER_FAVORITES_TT = "Evoca aleatoriamente entre suas montarias favoritas mais rápidas e utilizáveis no Guia de Montarias (usa todas se não houver favoritas)."
 L.OPT_ACCOUNT_DEFAULT = "Montaria padrão da conta"
 L.OPT_ACCOUNT_DEFAULT_TT = "Compartilha sua montaria padrão entre todos os personagens em vez de salvar por personagem."
 L.OPT_PREFER_AQUATIC = "Preferir montarias aquáticas na água"
