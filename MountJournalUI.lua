@@ -196,11 +196,10 @@ local function UpdateListButtonBadge(button)
         badge:SetSize(16, 16)
         badge:SetPoint("TOPRIGHT", button, "TOPRIGHT", -6, -4)
         if badge.SetAtlas then
-            badge:SetAtlas("PetJournal-FavoritesIcon")
+            badge:SetAtlas("UI-HUD-UnitFrame-Player-Group-LeaderIcon")
         else
-            badge:SetTexture("Interface\\COMMON\\FavoritesIcon")
+            badge:SetTexture("Interface\\GroupFrame\\UI-Group-LeaderIcon")
         end
-        badge:SetVertexColor(0.35, 0.85, 1.0, 1.0)
         badge:Hide()
         badgeByButton[button] = badge
     end

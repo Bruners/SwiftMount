@@ -23,7 +23,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 - **One key to mount or dismount** — bind `SwiftMount -> Summon Mount / Dismount` in WoW's Keybindings UI or directly inside the Mount Journal.
 - **Smart fastest-mount selection** — detects your riding skill and learned riding spells, filters to your fastest usable mounts, avoids repeating your last mount, picks aquatic mounts in water, and avoids underwater-only/turtle mounts on dry land.
 - **Default Mount + `/mount random`** — set a default mount per character or opt in to the shared account-wide default without overwriting it on alts. Run `/mount random` anytime to summon a random fastest mount instead.
-- **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, subtle cyan star badge, synced **Prefer Favorites** checkbox reusing Blizzard's native Favorites, and combat-safe inline keybind button.
+- **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, gold crown badge, synced **Prefer Favorites** checkbox reusing Blizzard's native Favorites, and combat-safe inline keybind button.
 - **Clean built-in Options** — `Options -> AddOns -> SwiftMount` with no external libraries required.
 
 ---
@@ -39,7 +39,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
   - Synced `Prefer Favorites` checkbox beside `Set Default` (kept in sync with `Options -> AddOns -> SwiftMount`).
   - `Options` button in the bottom-right corner to open SwiftMount settings directly (out of combat).
   - Right-click context menu option (`Set as Default Mount` / `Clear Default Mount`).
-  - Subtle cyan star badge on the Default Mount row (non-interactive overlay).
+  - Gold crown badge on the Default Mount row (non-interactive overlay).
   - Inline `Mount Key` capture button in the top-right header (left-click to bind keyboard/mouse/gamepad/wheel, `Esc` or right-click cancels while capturing, right-click clears when idle; automatically cancels on hide or combat; auto-sized for translated labels).
 - **Options:** Built-in `Options -> AddOns -> SwiftMount` panel:
   - Prefer fastest mounts
