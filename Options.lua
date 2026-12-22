@@ -101,7 +101,34 @@ function ns.RegisterOptions()
     end)
     Settings.CreateCheckbox(category, mobilityFallback, L.OPT_MOBILITY_FALLBACK_TT)
 
+    if CreateSettingsButtonInitializer and Settings.RegisterInitializer then
+        local openJournalInitializer = CreateSettingsButtonInitializer(
+            L.OPT_MOUNT_JOURNAL,
+            L.OPT_OPEN_MOUNT_JOURNAL,
+            ns.OpenMountJournal,
+            L.OPT_OPEN_MOUNT_JOURNAL_TT,
+            true
+        )
+        Settings.RegisterInitializer(category, openJournalInitializer)
+    end
+
     Settings.RegisterAddOnCategory(category)
+end
+
+function ns.OpenMountJournal()
+    if InCombatLockdown and InCombatLockdown() then
+        ns.Print(L.ERR_OPEN_JOURNAL_COMBAT)
+        return
+    end
+    if SettingsPanel and SettingsPanel:IsShown() and HideUIPanel then
+        HideUIPanel(SettingsPanel)
+    end
+    local tabIndex = COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS or 1
+    if CollectionsJournal and CollectionsJournal:IsShown() and CollectionsJournal_SetTab then
+        CollectionsJournal_SetTab(CollectionsJournal, tabIndex)
+    elseif ToggleCollectionsJournal then
+        ToggleCollectionsJournal(tabIndex)
+    end
 end
 
 function ns.OpenOptions()

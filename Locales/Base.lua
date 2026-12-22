@@ -31,6 +31,7 @@ local L = {
     ERR_IN_COMBAT = "Cannot summon a mount while in combat.",
     ERR_NO_USABLE_MOUNT = "No usable mount found.",
     ERR_OPEN_OPTIONS_COMBAT = "Cannot open addon options while in combat.",
+    ERR_OPEN_JOURNAL_COMBAT = "Cannot open the Mount Journal while in combat.",
     OPTIONS_UNAVAILABLE = "Addon options are unavailable in this client state.",
     OPTIONS_BUTTON = "Options",
     OPTIONS_BUTTON_TT = "Open SwiftMount settings (unavailable in combat).",
@@ -51,6 +52,9 @@ local L = {
     OPT_PREFER_AQUATIC_TT = "Prefer swimming mounts when swimming on the surface (always preferred when submerged).",
     OPT_MOBILITY_FALLBACK = "Class mobility fallback",
     OPT_MOBILITY_FALLBACK_TT = "Automatically cast class mobility spells (Travel Form, Aquatic Form, Cat Form, Ghost Wolf, Aspect of the Cheetah, Sprint, or Blink) via your SwiftMount keybind when mounting is blocked indoors, while moving, or in combat. Saved per character.",
+    OPT_MOUNT_JOURNAL = "Mount Journal",
+    OPT_OPEN_MOUNT_JOURNAL = "Open Mount Journal",
+    OPT_OPEN_MOUNT_JOURNAL_TT = "Close settings and open the Mount Journal to manage your Default Mount, Favorites, and keybind.",
 }
 
 setmetatable(L, {
