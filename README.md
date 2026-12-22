@@ -108,17 +108,14 @@ All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/B
    - Upload the initial release ZIP (`SwiftMount-1.0.0.zip`) for moderation so the project goes live.
 2. **Project ID (configured):**
    - `SwiftMount.toc` includes `## X-Curse-Project-ID: 1892298`.
-3. **Automatic GitHub Webhook Packaging:**
-   - Connect your GitHub repository in CurseForge project settings and pick **Tags only** (plain tags like `v1.0.0` publish as Release; `v1.0.0-beta1` as Beta; `v1.0.0-alpha1` as Alpha).
-   - Generate a CurseForge author API token (`https://www.curseforge.com/account/api-tokens`).
-   - Add a GitHub push webhook (`Settings -> Webhooks -> Add webhook`) pointing to:
-     ```text
-     https://www.curseforge.com/api/projects/1892298/package?token={token}
-     ```
-   - Never commit tokens or paste full webhook URLs in issues, READMEs, or screenshots.
+3. **Automatic GitHub Actions Packaging (`BigWigsMods/packager@v2`):**
+   - Configured in `.github/workflows/release.yml` — runs on `v*` tag pushes (and manual `workflow_dispatch`).
+   - Add your CurseForge author API token (`https://www.curseforge.com/account/api-tokens`) as a GitHub repository secret named `CF_API_KEY` (`Settings -> Secrets and variables -> Actions`).
+   - Do **not** also enable the CurseForge hosted push webhook for the same tags, or releases will upload twice.
+   - Never commit tokens or paste them in issues, READMEs, or screenshots.
 4. **Release & Verify:**
-   - Tag and push `v1.0.0` (do **not** also configure a separate CI upload workflow for the same tag).
-   - Verify the resulting file in CurseForge **Files** (game version, channel, review status).
+   - Tag and push a version tag (e.g. `v1.0.0` for Release, `v1.0.0-beta1` for Beta, `v1.0.0-alpha1` for Alpha).
+   - Confirm the GitHub Actions run attaches `SwiftMount-<tag>.zip` to a GitHub Release and uploads it to CurseForge **Files** (check game version, channel, and review status).
    - Download the built ZIP and inspect it with `tar -tf SwiftMount-1.0.0.zip` to confirm a top-level `SwiftMount/` folder, exact filename casing, and substituted `## Version:`.
 
 ## License
