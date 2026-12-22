@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "Monture par défaut du compte"
 L.OPT_ACCOUNT_DEFAULT_TT = "Utiliser la monture par défaut partagée du compte sur ce personnage. Décochez pour définir une monture propre à ce personnage sans écraser celle du compte."
 L.OPT_PREFER_AQUATIC = "Privilégier les montures aquatiques dans l'eau"
 L.OPT_PREFER_AQUATIC_TT = "Privilégie les montures aquatiques en nageant à la surface (toujours privilégiées sous l'eau)."
+L.OPT_MOBILITY_FALLBACK = "Sort de mobilité de secours"
+L.OPT_MOBILITY_FALLBACK_TT = "Lance automatiquement vos sorts de mobilité de classe (Forme de voyage, Forme aquatique, Forme de félin, Loup fantôme, Aspect du guépard, Sprint ou Transfert) via votre touche SwiftMount lorsque la monture est bloquée en intérieur, en mouvement ou en combat. Sauvegardé par personnage."
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

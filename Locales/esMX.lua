@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "Montura predeterminada de cuenta"
 L.OPT_ACCOUNT_DEFAULT_TT = "Usa la montura predeterminada compartida de la cuenta en este personaje. Desactívalo para establecer una propia sin sobrescribir la de la cuenta."
 L.OPT_PREFER_AQUATIC = "Preferir monturas acuáticas en el agua"
 L.OPT_PREFER_AQUATIC_TT = "Prefiere monturas acuáticas al nadar en la superficie (siempre bajo el agua)."
+L.OPT_MOBILITY_FALLBACK = "Movilidad de clase alternativa"
+L.OPT_MOBILITY_FALLBACK_TT = "Lanza automáticamente hechizos de movilidad de clase (Forma de viaje, Forma acuática, Forma felina, Lobo fantasmal, Aspecto del guepardo, Carrera o Traslación) con tu tecla de SwiftMount cuando no puedas montar en interiores, en movimiento o en combate. Se guarda por personaje."
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

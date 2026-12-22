@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "账号共用默认坐骑"
 L.OPT_ACCOUNT_DEFAULT_TT = "在此角色上使用账号共用的默认坐骑。取消勾选可设置角色专属默认坐骑，而不会覆盖账号默认值。"
 L.OPT_PREFER_AQUATIC = "水中优先水生坐骑"
 L.OPT_PREFER_AQUATIC_TT = "在水面游泳时优先选择水生坐骑（水下始终优先）。"
+L.OPT_MOBILITY_FALLBACK = "职业位移技能回退"
+L.OPT_MOBILITY_FALLBACK_TT = "在室内、移动中或战斗中无法上坐骑时，通过 SwiftMount 快捷键自动施放职业位移技能（旅行形态、水栖形态、猎豹形态、幽魂之狼、猎豹守护、疾跑或闪现术）。按角色保存。"
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

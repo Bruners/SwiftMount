@@ -1,9 +1,10 @@
 local addonName, ns = ...
 local L = ns.L
 
-local CURRENT_SCHEMA = 3
+local CURRENT_SCHEMA = 4
 local RIDING_SKILL_ID = 762
-local BINDING_ACTION = "SWIFTMOUNT_SUMMON"
+local BINDING_ACTION = "CLICK SwiftMountActionButton:LeftButton"
+local LEGACY_BINDING_ACTION = "SWIFTMOUNT_SUMMON"
 ns.BINDING_ACTION = BINDING_ACTION
 
 local AQUATIC_MOUNT_TYPES = {
@@ -95,6 +96,11 @@ local function InitSavedVariables()
             else
                 SwiftMountCharDB.useAccountDefault = false
             end
+        end
+    end
+    if charVer < 4 then
+        if SwiftMountCharDB.useMobilityFallback == nil then
+            SwiftMountCharDB.useMobilityFallback = true
         end
     end
     SwiftMountCharDB.schemaVersion = CURRENT_SCHEMA
@@ -404,22 +410,223 @@ local function TrySummonDefaultMount()
     return true
 end
 
-function ns.SummonMount(forceRandom)
+-- Class mobility spell ID tables (highest rank first for multi-rank spells).
+local MOBILITY_SPELLS = {
+    DRUID_AQUATIC = { 1066 },
+    DRUID_TRAVEL  = { 783 },
+    DRUID_CAT     = { 768 },
+    SHAMAN_WOLF   = { 2645 },
+    HUNTER_CHEETAH = { 5118 },
+    ROGUE_SPRINT  = { 11305, 8696, 2983 },
+    MAGE_BLINK    = { 1953 },
+    PALADIN_STEED = { 190784 },
+}
+
+local function GetKnownSpellName(spellIDs)
+    if not (C_SpellBook and C_SpellBook.IsSpellKnown) then
+        return nil
+    end
+    for i = 1, #spellIDs do
+        local spellID = spellIDs[i]
+        if C_SpellBook.IsSpellKnown(spellID) then
+            local name = nil
+            if C_Spell and C_Spell.GetSpellName then
+                name = C_Spell.GetSpellName(spellID)
+            elseif C_Spell and C_Spell.GetSpellInfo then
+                local info = C_Spell.GetSpellInfo(spellID)
+                if info then
+                    name = info.name
+                end
+            end
+            if type(name) == "string" and not IsSecret(name) and name ~= "" then
+                return name
+            end
+        end
+    end
+    return nil
+end
+
+local function GetPlayerClassTag()
+    if not UnitClass then
+        return nil
+    end
+    local _, classTag = UnitClass("player")
+    if type(classTag) == "string" and not IsSecret(classTag) then
+        return classTag
+    end
+    return nil
+end
+
+local function IsPlayerMoving()
+    if IsFalling and IsFalling() then
+        return true
+    end
+    if GetUnitSpeed then
+        local speed = GetUnitSpeed("player")
+        if type(speed) == "number" and not IsSecret(speed) and speed > 0 then
+            return true
+        end
+    end
+    return false
+end
+
+local function GetOutOfCombatMobilitySpell(isIndoors, inWater)
+    local classTag = GetPlayerClassTag()
+    if not classTag then
+        return nil
+    end
+
+    if classTag == "DRUID" then
+        if inWater then
+            local aquatic = GetKnownSpellName(MOBILITY_SPELLS.DRUID_AQUATIC)
+            if aquatic then
+                return aquatic
+            end
+        end
+        if not isIndoors then
+            local travel = GetKnownSpellName(MOBILITY_SPELLS.DRUID_TRAVEL)
+            if travel then
+                return travel
+            end
+        end
+        return GetKnownSpellName(MOBILITY_SPELLS.DRUID_CAT)
+    elseif classTag == "SHAMAN" then
+        if not isIndoors then
+            return GetKnownSpellName(MOBILITY_SPELLS.SHAMAN_WOLF)
+        end
+    elseif classTag == "HUNTER" then
+        return GetKnownSpellName(MOBILITY_SPELLS.HUNTER_CHEETAH)
+    elseif classTag == "ROGUE" then
+        return GetKnownSpellName(MOBILITY_SPELLS.ROGUE_SPRINT)
+    elseif classTag == "MAGE" then
+        return GetKnownSpellName(MOBILITY_SPELLS.MAGE_BLINK)
+    elseif classTag == "PALADIN" then
+        return GetKnownSpellName(MOBILITY_SPELLS.PALADIN_STEED)
+    end
+    return nil
+end
+
+local function BuildCombatMobilityMacro()
+    local lines = { "/dismount [mounted]" }
+    if SwiftMountCharDB and SwiftMountCharDB.useMobilityFallback then
+        local classTag = GetPlayerClassTag()
+        if classTag == "DRUID" then
+            local clauses = {}
+            local aquatic = GetKnownSpellName(MOBILITY_SPELLS.DRUID_AQUATIC)
+            local travel = GetKnownSpellName(MOBILITY_SPELLS.DRUID_TRAVEL)
+            local cat = GetKnownSpellName(MOBILITY_SPELLS.DRUID_CAT)
+            if aquatic then
+                clauses[#clauses + 1] = "[swimming] " .. aquatic
+            end
+            if travel then
+                clauses[#clauses + 1] = "[outdoors] " .. travel
+            end
+            if cat then
+                clauses[#clauses + 1] = cat
+            end
+            if #clauses > 0 then
+                lines[#lines + 1] = "/cast " .. table.concat(clauses, "; ")
+            end
+        elseif classTag == "SHAMAN" then
+            local wolf = GetKnownSpellName(MOBILITY_SPELLS.SHAMAN_WOLF)
+            if wolf then
+                lines[#lines + 1] = "/cast [outdoors] " .. wolf
+            end
+        elseif classTag == "HUNTER" then
+            local cheetah = GetKnownSpellName(MOBILITY_SPELLS.HUNTER_CHEETAH)
+            if cheetah then
+                lines[#lines + 1] = "/cast " .. cheetah
+            end
+        elseif classTag == "ROGUE" then
+            local sprint = GetKnownSpellName(MOBILITY_SPELLS.ROGUE_SPRINT)
+            if sprint then
+                lines[#lines + 1] = "/cast " .. sprint
+            end
+        elseif classTag == "MAGE" then
+            local blink = GetKnownSpellName(MOBILITY_SPELLS.MAGE_BLINK)
+            if blink then
+                lines[#lines + 1] = "/cast " .. blink
+            end
+        elseif classTag == "PALADIN" then
+            local steed = GetKnownSpellName(MOBILITY_SPELLS.PALADIN_STEED)
+            if steed then
+                lines[#lines + 1] = "/cast " .. steed
+            end
+        end
+    end
+    return table.concat(lines, "\n")
+end
+
+local function IsActiveClickPhase(down)
+    local useOnKeyDown = false
+    if C_CVar and C_CVar.GetCVarBool then
+        useOnKeyDown = C_CVar.GetCVarBool("ActionButtonUseKeyDown") == true
+    elseif GetCVarBool then
+        useOnKeyDown = GetCVarBool("ActionButtonUseKeyDown") == true
+    end
+    local isDown = down == true
+    return (isDown and useOnKeyDown) or (not isDown and not useOnKeyDown)
+end
+
+local actionButton = CreateFrame("Button", "SwiftMountActionButton", nil, "SecureActionButtonTemplate")
+actionButton:RegisterForClicks("AnyDown", "AnyUp")
+
+function ns.RefreshCombatFallbackMacro()
+    if InCombatLockdown and InCombatLockdown() then
+        return
+    end
+    actionButton:SetAttribute("type", "macro")
+    actionButton:SetAttribute("macrotext", BuildCombatMobilityMacro())
+end
+
+local function MigrateLegacyBinding()
+    if (InCombatLockdown and InCombatLockdown()) or not (GetBindingKey and SetBinding) then
+        return
+    end
+    local ctx = C_KeyBindings and C_KeyBindings.GetBindingContextForAction and C_KeyBindings.GetBindingContextForAction(BINDING_ACTION) or nil
+    local existing1 = GetBindingKey(BINDING_ACTION, nil, ctx)
+    if existing1 and existing1 ~= "" then
+        return
+    end
+    local legacyCtx = C_KeyBindings and C_KeyBindings.GetBindingContextForAction and C_KeyBindings.GetBindingContextForAction(LEGACY_BINDING_ACTION) or nil
+    local old1, old2 = GetBindingKey(LEGACY_BINDING_ACTION, nil, legacyCtx)
+    if not old1 and not old2 then
+        return
+    end
+    if old1 then
+        SetBinding(old1, BINDING_ACTION, ctx)
+    end
+    if old2 then
+        SetBinding(old2, BINDING_ACTION, ctx)
+    end
+    if SaveBindings and GetCurrentBindingSet then
+        SaveBindings(GetCurrentBindingSet())
+    end
+    if ns.RefreshKeybindButton then
+        ns.RefreshKeybindButton()
+    end
+end
+
+function ns.SummonMount(forceRandom, suppressNoMountError)
     if IsMounted and IsMounted() then
         if Dismount then
             Dismount()
         end
-        return
+        return true
     end
 
     if InCombatLockdown and InCombatLockdown() then
-        ns.Print(L.ERR_IN_COMBAT)
-        return
+        if not suppressNoMountError then
+            ns.Print(L.ERR_IN_COMBAT)
+        end
+        return false
     end
 
     if not (C_MountJournal and C_MountJournal.GetMountIDs and C_MountJournal.SummonByID) then
-        ns.Print(L.ERR_NO_USABLE_MOUNT)
-        return
+        if not suppressNoMountError then
+            ns.Print(L.ERR_NO_USABLE_MOUNT)
+        end
+        return false
     end
 
     local wantRandom = forceRandom == true
@@ -428,7 +635,7 @@ function ns.SummonMount(forceRandom)
 
     if not wantRandom and not inWater then
         if TrySummonDefaultMount() then
-            return
+            return true
         end
     end
 
@@ -489,7 +696,7 @@ function ns.SummonMount(forceRandom)
     local activeBucket
     if inWater and #aquaticBest > 0 then
         if not wantRandom and IsDefaultMountAquatic() and TrySummonDefaultMount() then
-            return
+            return true
         end
         if preferFavorites and #favAquaticBest > 0 then
             activeBucket = favAquaticBest
@@ -498,7 +705,7 @@ function ns.SummonMount(forceRandom)
         end
     else
         if not wantRandom and TrySummonDefaultMount() then
-            return
+            return true
         end
         if preferFavorites and #favGroundBest > 0 then
             activeBucket = favGroundBest
@@ -513,20 +720,95 @@ function ns.SummonMount(forceRandom)
         elseif #aquaticBest > 0 then
             activeBucket = aquaticBest
         else
-            ns.Print(L.ERR_NO_USABLE_MOUNT)
-            return
+            if not suppressNoMountError then
+                ns.Print(L.ERR_NO_USABLE_MOUNT)
+            end
+            return false
         end
     end
 
     local chosenID = PickRandomAvoidingRepeat(activeBucket)
     if not chosenID then
-        ns.Print(L.ERR_NO_USABLE_MOUNT)
-        return
+        if not suppressNoMountError then
+            ns.Print(L.ERR_NO_USABLE_MOUNT)
+        end
+        return false
     end
 
     ns.lastSummonedMountID = chosenID
     C_MountJournal.SummonByID(chosenID)
+    return true
 end
+
+actionButton:SetScript("PreClick", function(self, _, down)
+    if not IsActiveClickPhase(down) then
+        return
+    end
+    if InCombatLockdown and InCombatLockdown() then
+        if not (IsMounted and IsMounted()) and not (SwiftMountCharDB and SwiftMountCharDB.useMobilityFallback) then
+            ns.Print(L.ERR_IN_COMBAT)
+        end
+        return
+    end
+
+    if IsMounted and IsMounted() then
+        self:SetAttribute("type", nil)
+        self:SetAttribute("macrotext", nil)
+        if Dismount then
+            Dismount()
+        end
+        return
+    end
+
+    local useFallback = SwiftMountCharDB and SwiftMountCharDB.useMobilityFallback == true
+    local isIndoors = IsIndoors and IsIndoors() == true
+    local isMoving = IsPlayerMoving()
+    local inWater = (IsSubmerged and IsSubmerged())
+        or (SwiftMountDB and SwiftMountDB.preferAquaticInWater and IsSwimming and IsSwimming())
+
+    if useFallback and (isIndoors or isMoving) then
+        local spellName = GetOutOfCombatMobilitySpell(isIndoors, inWater)
+        if spellName then
+            self:SetAttribute("type", "macro")
+            self:SetAttribute("macrotext", "/cast " .. spellName)
+            return
+        end
+        if isIndoors then
+            self:SetAttribute("type", nil)
+            self:SetAttribute("macrotext", nil)
+            ns.Print(L.ERR_NO_USABLE_MOUNT)
+            return
+        end
+    end
+
+    local summoned = ns.SummonMount(false, useFallback)
+    if summoned then
+        self:SetAttribute("type", nil)
+        self:SetAttribute("macrotext", nil)
+        return
+    end
+
+    if useFallback then
+        local spellName = GetOutOfCombatMobilitySpell(isIndoors, inWater)
+        if spellName then
+            self:SetAttribute("type", "macro")
+            self:SetAttribute("macrotext", "/cast " .. spellName)
+            return
+        end
+    end
+
+    self:SetAttribute("type", nil)
+    self:SetAttribute("macrotext", nil)
+    if useFallback then
+        ns.Print(L.ERR_NO_USABLE_MOUNT)
+    end
+end)
+
+actionButton:SetScript("PostClick", function()
+    if not (InCombatLockdown and InCombatLockdown()) then
+        ns.RefreshCombatFallbackMacro()
+    end
+end)
 
 -- Global entry point invoked by Bindings.xml.
 function SwiftMount_Summon()
@@ -570,6 +852,9 @@ end
 local addonLoaded = false
 local eventFrame = CreateFrame("Frame")
 eventFrame:RegisterEvent("ADDON_LOADED")
+eventFrame:RegisterEvent("PLAYER_LOGIN")
+eventFrame:RegisterEvent("SPELLS_CHANGED")
+eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 eventFrame:RegisterEvent("COMPANION_LEARNED")
 eventFrame:RegisterEvent("COMPANION_UNLEARNED")
 eventFrame:RegisterEvent("NEW_MOUNT_ADDED")
@@ -580,6 +865,7 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
         if arg1 == addonName then
             addonLoaded = true
             InitSavedVariables()
+            ns.RefreshCombatFallbackMacro()
             if ns.RegisterOptions then
                 ns.RegisterOptions()
             end
@@ -594,6 +880,11 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
         if addonLoaded and hooked then
             self:UnregisterEvent("ADDON_LOADED")
         end
+    elseif event == "PLAYER_LOGIN" then
+        MigrateLegacyBinding()
+        ns.RefreshCombatFallbackMacro()
+    elseif event == "SPELLS_CHANGED" or event == "PLAYER_REGEN_ENABLED" then
+        ns.RefreshCombatFallbackMacro()
     elseif event == "COMPANION_LEARNED"
         or event == "COMPANION_UNLEARNED"
         or event == "NEW_MOUNT_ADDED"

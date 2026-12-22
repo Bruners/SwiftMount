@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "계정 공용 기본 탈것"
 L.OPT_ACCOUNT_DEFAULT_TT = "이 캐릭터에서 계정 공용 기본 탈것을 사용합니다. 해제하면 계정 기본값을 덮어쓰지 않고 캐릭터별 기본 탈것을 설정할 수 있습니다."
 L.OPT_PREFER_AQUATIC = "물에서 수중 탈것 우선"
 L.OPT_PREFER_AQUATIC_TT = "수면에서 헤엄칠 때 수중 탈것을 우선합니다 (잠수 시에는 항상 우선)."
+L.OPT_MOBILITY_FALLBACK = "직업 이동기 자동 대체"
+L.OPT_MOBILITY_FALLBACK_TT = "실내, 이동 중 또는 전투 중 탈것 소환이 불가능할 때 SwiftMount 단축키로 직업 이동기(여행 변신, 바다표범 변신, 표범 변신, 늑대 정령, 치타의 상, 전력 질주, 점멸)를 자동 시전합니다. 캐릭터별로 저장됩니다."
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

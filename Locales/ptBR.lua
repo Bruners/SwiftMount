@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "Montaria padrão da conta"
 L.OPT_ACCOUNT_DEFAULT_TT = "Usar a montaria padrão compartilhada da conta neste personagem. Desmarque para definir uma específica do personagem sem sobrescrever a da conta."
 L.OPT_PREFER_AQUATIC = "Preferir montarias aquáticas na água"
 L.OPT_PREFER_AQUATIC_TT = "Prefere montarias aquáticas ao nadar na superfície (sempre preferidas submerso)."
+L.OPT_MOBILITY_FALLBACK = "Mobilidade de classe alternativa"
+L.OPT_MOBILITY_FALLBACK_TT = "Lança automaticamente feitiços de mobilidade de classe (Forma de Viagem, Forma Aquática, Forma de Felino, Lobo Fantasma, Aspecto da Chita, Disparada ou Lampejo) pela sua tecla SwiftMount quando montar estiver bloqueado em ambientes internos, em movimento ou em combate. Salvo por personagem."
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

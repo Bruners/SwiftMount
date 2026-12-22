@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "Accountweites Standardreittier"
 L.OPT_ACCOUNT_DEFAULT_TT = "Das gemeinsame accountweite Standardreittier auf diesem Charakter nutzen. Abwählen, um ein eigenes Standardreittier festzulegen, ohne das accountweite zu überschreiben."
 L.OPT_PREFER_AQUATIC = "Wasserreittiere im Wasser bevorzugen"
 L.OPT_PREFER_AQUATIC_TT = "Beim Schwimmen an der Oberfläche Wasserreittiere bevorzugen (unter Wasser immer)."
+L.OPT_MOBILITY_FALLBACK = "Klassen-Bewegungszauber als Fallback"
+L.OPT_MOBILITY_FALLBACK_TT = "Wirkt über deine SwiftMount-Taste automatisch Klassen-Bewegungszauber (Reisegestalt, Wassergestalt, Katzengestalt, Geisterwolf, Aspekt des Geparden, Sprinten oder Blinzeln), wenn das Aufsitzen in Innenräumen, in Bewegung oder im Kampf blockiert ist. Pro Charakter gespeichert."
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

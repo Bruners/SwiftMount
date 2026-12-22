@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "帳號共用預設坐騎"
 L.OPT_ACCOUNT_DEFAULT_TT = "在此角色上使用帳號共用的預設坐騎。取消勾選可設定角色專屬預設坐騎，而不會覆蓋帳號預設值。"
 L.OPT_PREFER_AQUATIC = "水中優先水生坐騎"
 L.OPT_PREFER_AQUATIC_TT = "在水面游泳時優先選擇水生坐騎（水下始終優先）。"
+L.OPT_MOBILITY_FALLBACK = "職業位移技能備援"
+L.OPT_MOBILITY_FALLBACK_TT = "在室內、移動中或戰鬥中無法上坐騎時，透過 SwiftMount 快捷鍵自動施放職業位移技能（旅行形態、水棲形態、獵豹形態、鬼魂之狼、獵豹守護、疾跑或閃現術）。依角色儲存。"
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

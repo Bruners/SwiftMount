@@ -45,6 +45,8 @@ local L = {
     OPT_ACCOUNT_DEFAULT_TT = "Use the shared account-wide Default Mount on this character. Uncheck to set a character-specific default without overwriting the account default.",
     OPT_PREFER_AQUATIC = "Prefer aquatic mounts in water",
     OPT_PREFER_AQUATIC_TT = "Prefer swimming mounts when swimming on the surface (always preferred when submerged).",
+    OPT_MOBILITY_FALLBACK = "Class mobility fallback",
+    OPT_MOBILITY_FALLBACK_TT = "Automatically cast class mobility spells (Travel Form, Aquatic Form, Cat Form, Ghost Wolf, Aspect of the Cheetah, Sprint, or Blink) via your SwiftMount keybind when mounting is blocked indoors, while moving, or in combat. Saved per character.",
 }
 
 setmetatable(L, {
@@ -57,4 +59,4 @@ ns.L = L
 
 -- Expose localized binding header and name globals consumed by Blizzard's Keybindings UI.
 _G.BINDING_HEADER_SWIFTMOUNT = L.ADDON_NAME
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

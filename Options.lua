@@ -74,5 +74,21 @@ function ns.RegisterOptions()
     )
     Settings.CreateCheckbox(category, preferAquatic, L.OPT_PREFER_AQUATIC_TT)
 
+    local mobilityFallback = Settings.RegisterAddOnSetting(
+        category,
+        "SwiftMount_USE_MOBILITY_FALLBACK",
+        "useMobilityFallback",
+        SwiftMountCharDB,
+        Settings.VarType.Boolean,
+        L.OPT_MOBILITY_FALLBACK,
+        true
+    )
+    mobilityFallback:SetValueChangedCallback(function()
+        if ns.RefreshCombatFallbackMacro then
+            ns.RefreshCombatFallbackMacro()
+        end
+    end)
+    Settings.CreateCheckbox(category, mobilityFallback, L.OPT_MOBILITY_FALLBACK_TT)
+
     Settings.RegisterAddOnCategory(category)
 end

@@ -43,5 +43,7 @@ L.OPT_ACCOUNT_DEFAULT = "Cavalcatura predefinita per account"
 L.OPT_ACCOUNT_DEFAULT_TT = "Usa la cavalcatura predefinita condivisa dell'account su questo personaggio. Deseleziona per impostarne una personale senza sovrascrivere quella dell'account."
 L.OPT_PREFER_AQUATIC = "Preferisci cavalcature acquatiche in acqua"
 L.OPT_PREFER_AQUATIC_TT = "Preferisce cavalcature acquatiche nuotando in superficie (sempre preferite sott'acqua)."
+L.OPT_MOBILITY_FALLBACK = "Abilità di mobilità alternativa"
+L.OPT_MOBILITY_FALLBACK_TT = "Lancia automaticamente incantesimi di mobilità di classe (Forma di Viaggio, Forma Acquatica, Forma Felina, Lupo Spettrale, Aspetto del Ghepardo, Scatto o Traslazione) tramite il tasto SwiftMount quando non puoi cavalcare al chiuso, in movimento o in combattimento. Salvato per personaggio."
 
-_G.BINDING_NAME_SWIFTMOUNT_SUMMON = L.BINDING_SUMMON
+_G["BINDING_NAME_CLICK SwiftMountActionButton:LeftButton"] = L.BINDING_SUMMON

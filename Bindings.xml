@@ -1,5 +1,3 @@
 <Bindings>
-    <Binding name="SWIFTMOUNT_SUMMON" header="SWIFTMOUNT" category="ADDONS">
-        SwiftMount_Summon()
-    </Binding>
+    <Binding name="CLICK SwiftMountActionButton:LeftButton" header="SWIFTMOUNT" category="ADDONS" />
 </Bindings>
