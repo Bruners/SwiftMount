@@ -47,6 +47,17 @@ function ns.RegisterOptions()
     end)
     Settings.CreateCheckbox(category, preferFavorites, L.OPT_PREFER_FAVORITES_TT)
 
+    local preferRarer = Settings.RegisterAddOnSetting(
+        category,
+        "SwiftMount_PREFER_RARER",
+        "preferRarer",
+        SwiftMountDB,
+        Settings.VarType.Boolean,
+        L.OPT_PREFER_RARER,
+        true
+    )
+    Settings.CreateCheckbox(category, preferRarer, L.OPT_PREFER_RARER_TT)
+
     local useAccountDefault = Settings.RegisterAddOnSetting(
         category,
         "SwiftMount_USE_ACCOUNT_DEFAULT",

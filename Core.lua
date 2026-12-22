@@ -1,7 +1,7 @@
 local addonName, ns = ...
 local L = ns.L
 
-local CURRENT_SCHEMA = 4
+local CURRENT_SCHEMA = 5
 local RIDING_SKILL_ID = 762
 local BINDING_ACTION = "CLICK SwiftMountActionButton:LeftButton"
 local LEGACY_BINDING_ACTION = "SWIFTMOUNT_SUMMON"
@@ -26,12 +26,77 @@ local RIDING_SPELLS = {
     { spellID = 33388, ground = 60 },  -- Apprentice Riding
 }
 
--- Well-known classic class mount spell IDs whose descriptions omit percentage numbers.
+-- Verified WoW Forever 1.60.1 mountTypeID speed table (tooltips omit % numbers).
+local FOREVER_FIXED_SPEED_TYPES = {
+    -- 60% ground mounts
+    [284] = 60,  -- Heirloom / chauffeur fallback
+    [453] = 60,  -- Riding Kodo / Green Mechanostrider / Riding Turtle / Golden Sabercat
+    [455] = 60,  -- Wolf (Apprentice)
+    [457] = 60,  -- Striped Nightsaber (Apprentice)
+    [459] = 60,  -- Ram (Apprentice)
+    [461] = 60,  -- Raptor (Apprentice)
+    [463] = 60,  -- Kodo (Apprentice)
+    [465] = 60,  -- Mechanostrider (Apprentice)
+    [467] = 60,  -- Skeletal Horse (Apprentice)
+    [469] = 60,  -- Horse (Apprentice)
+    [471] = 60,  -- Summon Warhorse / class 60%
+    [474] = 60,  -- Galestrider (Apprentice)
+
+    -- 100% epic ground mounts
+    [241] = 100, -- Qiraji Battle Tanks
+    [454] = 100, -- Epic / special / raid / drop / pack mounts (e.g. Cerulean Prideclaw, Rivendare, Zulian Tiger)
+    [456] = 100, -- Swift Wolf
+    [458] = 100, -- Nightsaber / Swift Sabers / Black War Tiger
+    [460] = 100, -- Swift Ram
+    [462] = 100, -- Swift Raptor
+    [464] = 100, -- Great Kodo
+    [466] = 100, -- Swift Mechanostrider
+    [468] = 100, -- Skeletal Warhorse
+    [470] = 100, -- War Steed
+    [472] = 100, -- Summon Charger / class 100%
+    [473] = 100, -- Swift Galestrider
+    [487] = 100, -- Winterspring Frostsaber
+    [488] = 100, -- Venomhide Ravasaur
+}
+
+-- Scaling mountTypeIDs whose speed matches the player's learned riding skill.
+local FOREVER_SCALING_TYPES = {
+    [485] = true, -- Veteran Adventurer's Loyal Companion
+}
+
+-- Weighted rarity multipliers by Forever mountTypeID (default 1 for starter racial mounts).
+local FOREVER_TYPE_RARITY_WEIGHT = {
+    [241] = 5, -- Qiraji Battle Tanks
+    [453] = 5, -- Special / rare ground mounts
+    [454] = 5, -- Rare drops / raid / prestige / pack mounts
+    [485] = 5, -- Veteran Adventurer's Loyal Companion
+    [487] = 5, -- Winterspring Frostsaber
+    [488] = 5, -- Venomhide Ravasaur
+    [471] = 2, -- Class 60% mount
+    [472] = 2, -- Class 100% mount
+}
+
+-- Future-proof rarity weights if Forever populates C_MountJournal sourceType values.
+local SOURCE_TYPE_RARITY_WEIGHT = {
+    [1]  = 5, -- Drop
+    [6]  = 5, -- Achievement
+    [8]  = 5, -- Promotion
+    [9]  = 5, -- Trading Card Game
+    [11] = 5, -- Discovery
+    [2]  = 3, -- Quest
+    [4]  = 3, -- Profession
+    [7]  = 3, -- World Event
+    [10] = 3, -- Shop
+    [12] = 3, -- Trading Post
+}
+
+-- Well-known classic/Forever class mount spell IDs whose descriptions omit percentage numbers.
 local KNOWN_FIXED_GROUND_SPELLS = {
-    [13819] = 60,  -- Paladin Warhorse
-    [5784]  = 60,  -- Warlock Felsteed
-    [23214] = 100, -- Paladin Charger
-    [23161] = 100, -- Warlock Dreadsteed
+    [13819]   = 60,  -- Paladin Warhorse (Classic)
+    [1279399] = 60,  -- Paladin Warhorse (Forever)
+    [5784]    = 60,  -- Warlock Felsteed
+    [23214]   = 100, -- Paladin Charger
+    [23161]   = 100, -- Warlock Dreadsteed
 }
 
 local WipeTable = wipe or function(t)
@@ -42,6 +107,7 @@ end
 
 local mountProfileCache = {}
 local collectedMounts = {}
+local collectedSourceTypes = {}
 local collectedMountsDirty = true
 local aquaticBest = {}
 local groundBest = {}
@@ -78,6 +144,11 @@ local function InitSavedVariables()
     if acctVer < 2 then
         if SwiftMountDB.preferFavorites == nil then
             SwiftMountDB.preferFavorites = true
+        end
+    end
+    if acctVer < 5 then
+        if SwiftMountDB.preferRarer == nil then
+            SwiftMountDB.preferRarer = true
         end
     end
     SwiftMountDB.schemaVersion = CURRENT_SCHEMA
@@ -157,17 +228,20 @@ local function EnsureCollectedMounts()
         return collectedMounts
     end
     WipeTable(collectedMounts)
+    WipeTable(collectedSourceTypes)
     if C_MountJournal and C_MountJournal.GetMountIDs and C_MountJournal.GetMountInfoByID then
         local mountIDs = C_MountJournal.GetMountIDs()
         for i = 1, #mountIDs do
             local mountID = mountIDs[i]
-            local name, spellID, _, _, _, _, isFavorite, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(mountID)
+            local name, spellID, _, _, _, sourceType, isFavorite, _, _, shouldHideOnChar, isCollected = C_MountJournal.GetMountInfoByID(mountID)
             if name and isCollected and not shouldHideOnChar then
                 collectedMounts[#collectedMounts + 1] = {
                     mountID = mountID,
                     spellID = spellID,
+                    sourceType = sourceType,
                     isFavorite = isFavorite == true,
                 }
+                collectedSourceTypes[mountID] = sourceType
             end
         end
     end
@@ -236,7 +310,7 @@ local function ExtractSpeedFromText(text)
     if not bestPct and not scalesWithRiding then
         if string.find(lower, "extremely fast", 1, true) or string.find(lower, "very fast", 1, true) then
             bestPct = 100
-        elseif string.find(lower, "fast", 1, true) or string.find(lower, "rideable", 1, true) then
+        elseif string.find(lower, "fast", 1, true) then
             bestPct = 60
         end
     end
@@ -289,10 +363,14 @@ function ns.GetMountProfile(mountID, spellID)
     local isUnderwaterOnly = mountTypeID ~= nil and UNDERWATER_ONLY_TYPES[mountTypeID] == true
     local isTurtle = mountTypeID == 231
 
-    local fixedSpeed = KNOWN_FIXED_GROUND_SPELLS[spellID]
-    local scalesWithRiding = false
+    local fixedSpeed = mountTypeID and FOREVER_FIXED_SPEED_TYPES[mountTypeID] or nil
+    local scalesWithRiding = mountTypeID ~= nil and FOREVER_SCALING_TYPES[mountTypeID] == true
 
-    if not fixedSpeed then
+    if not fixedSpeed and not scalesWithRiding then
+        fixedSpeed = KNOWN_FIXED_GROUND_SPELLS[spellID]
+    end
+
+    if not fixedSpeed and not scalesWithRiding then
         local desc = ReadSpellDescriptionText(spellID)
         local parsedSpeed, parsedScales = ExtractSpeedFromText(desc)
         scalesWithRiding = parsedScales
@@ -302,15 +380,14 @@ function ns.GetMountProfile(mountID, spellID)
     end
 
     if not fixedSpeed and not scalesWithRiding then
-        if mountTypeID == 241 then
-            fixedSpeed = 100
-        elseif mountTypeID == 284 then
-            fixedSpeed = 60
-        else
-            -- Unknown ground mount: treat as scaling cautiously rather than discarding it.
-            scalesWithRiding = true
-        end
+        -- Unknown ground mount: treat as scaling cautiously rather than discarding it.
+        scalesWithRiding = true
     end
+
+    local typeWeight = (mountTypeID and FOREVER_TYPE_RARITY_WEIGHT[mountTypeID]) or 1
+    local srcType = collectedSourceTypes[mountID]
+    local sourceWeight = (srcType and SOURCE_TYPE_RARITY_WEIGHT[srcType]) or 1
+    local rarityWeight = math.max(typeWeight, sourceWeight)
 
     local profile = {
         mountTypeID = mountTypeID,
@@ -319,6 +396,7 @@ function ns.GetMountProfile(mountID, spellID)
         isTurtle = isTurtle,
         fixedSpeed = fixedSpeed,
         scalesWithRiding = scalesWithRiding,
+        rarityWeight = rarityWeight,
     }
     mountProfileCache[mountID] = profile
     return profile
@@ -368,10 +446,34 @@ local function PickRandomAvoidingRepeat(candidates)
             randomPool[#randomPool + 1] = mountID
         end
     end
-    if #randomPool == 0 then
+    local poolCount = #randomPool
+    if poolCount == 0 then
         return candidates[math.random(1, count)]
     end
-    return randomPool[math.random(1, #randomPool)]
+
+    if SwiftMountDB and SwiftMountDB.preferRarer then
+        local totalWeight = 0
+        for i = 1, poolCount do
+            local profile = mountProfileCache[randomPool[i]]
+            local weight = (profile and profile.rarityWeight) or 1
+            totalWeight = totalWeight + weight
+        end
+        if totalWeight > 0 then
+            local roll = math.random(1, totalWeight)
+            local acc = 0
+            for i = 1, poolCount do
+                local mountID = randomPool[i]
+                local profile = mountProfileCache[mountID]
+                local weight = (profile and profile.rarityWeight) or 1
+                acc = acc + weight
+                if roll <= acc then
+                    return mountID
+                end
+            end
+        end
+    end
+
+    return randomPool[math.random(1, poolCount)]
 end
 
 local function IsDefaultMountAquatic()
