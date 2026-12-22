@@ -180,6 +180,39 @@ local function InitSavedVariables()
         end
     end
     SwiftMountCharDB.schemaVersion = CURRENT_SCHEMA
+
+    -- Sanitize corrupted SavedVariables types without overwriting valid false values.
+    if type(SwiftMountDB.preferFastest) ~= "boolean" then
+        SwiftMountDB.preferFastest = true
+    end
+    if type(SwiftMountDB.preferFavorites) ~= "boolean" then
+        SwiftMountDB.preferFavorites = true
+    end
+    if type(SwiftMountDB.preferRarer) ~= "boolean" then
+        SwiftMountDB.preferRarer = true
+    end
+    if type(SwiftMountDB.preferAquaticInWater) ~= "boolean" then
+        SwiftMountDB.preferAquaticInWater = true
+    end
+    if SwiftMountDB.defaultMountID ~= nil then
+        local id = SwiftMountDB.defaultMountID
+        if type(id) ~= "number" or id <= 0 or math.floor(id) ~= id then
+            SwiftMountDB.defaultMountID = nil
+        end
+    end
+
+    if type(SwiftMountCharDB.useAccountDefault) ~= "boolean" then
+        SwiftMountCharDB.useAccountDefault = false
+    end
+    if type(SwiftMountCharDB.useMobilityFallback) ~= "boolean" then
+        SwiftMountCharDB.useMobilityFallback = true
+    end
+    if SwiftMountCharDB.defaultMountID ~= nil then
+        local id = SwiftMountCharDB.defaultMountID
+        if type(id) ~= "number" or id <= 0 or math.floor(id) ~= id then
+            SwiftMountCharDB.defaultMountID = nil
+        end
+    end
 end
 
 local function GetDefaultStore()
@@ -544,7 +577,7 @@ local function GetKnownSpellName(spellIDs)
                     name = info.name
                 end
             end
-            if type(name) == "string" and not IsSecret(name) and name ~= "" then
+            if type(name) == "string" and not IsSecret(name) and name ~= "" and not string.find(name, "[\r\n;]") then
                 return name
             end
         end
@@ -667,6 +700,7 @@ local function IsActiveClickPhase(down)
     return (isDown and useOnKeyDown) or (not isDown and not useOnKeyDown)
 end
 
+local lastCombatMacro = nil
 local actionButton = CreateFrame("Button", "SwiftMountActionButton", nil, "SecureActionButtonTemplate")
 actionButton:RegisterForClicks("AnyDown", "AnyUp")
 
@@ -674,8 +708,13 @@ function ns.RefreshCombatFallbackMacro()
     if InCombatLockdown and InCombatLockdown() then
         return
     end
+    local macro = BuildCombatMobilityMacro()
+    if macro == lastCombatMacro and actionButton:GetAttribute("type") == "macro" then
+        return
+    end
     actionButton:SetAttribute("type", "macro")
-    actionButton:SetAttribute("macrotext", BuildCombatMobilityMacro())
+    actionButton:SetAttribute("macrotext", macro)
+    lastCombatMacro = macro
 end
 
 local function MigrateLegacyBinding()
@@ -849,6 +888,7 @@ actionButton:SetScript("PreClick", function(self, _, down)
     end
     if UnitOnTaxi and UnitOnTaxi("player") then
         if not (InCombatLockdown and InCombatLockdown()) then
+            lastCombatMacro = nil
             self:SetAttribute("type", nil)
             self:SetAttribute("macrotext", nil)
         end
@@ -860,6 +900,8 @@ actionButton:SetScript("PreClick", function(self, _, down)
         end
         return
     end
+
+    lastCombatMacro = nil
 
     if IsMounted and IsMounted() then
         self:SetAttribute("type", nil)
@@ -945,12 +987,8 @@ SlashCmdList.SWIFTMOUNT = function(msg)
     elseif cmd == "clear" then
         ns.ClearDefaultMountID()
     elseif cmd == "options" or cmd == "config" then
-        if InCombatLockdown and InCombatLockdown() then
-            ns.Print(L.ERR_OPEN_OPTIONS_COMBAT)
-            return
-        end
-        if ns.settingsCategory and Settings and Settings.OpenToCategory then
-            Settings.OpenToCategory(ns.settingsCategory:GetID())
+        if ns.OpenOptions then
+            ns.OpenOptions()
         else
             ns.Print(L.OPTIONS_UNAVAILABLE)
         end
@@ -991,6 +1029,7 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
             self:UnregisterEvent("ADDON_LOADED")
         end
     elseif event == "PLAYER_LOGIN" then
+        self:UnregisterEvent("PLAYER_LOGIN")
         MigrateLegacyBinding()
         ns.RefreshCombatFallbackMacro()
     elseif event == "SPELLS_CHANGED" or event == "PLAYER_REGEN_ENABLED" then

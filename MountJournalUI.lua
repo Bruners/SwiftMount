@@ -4,7 +4,9 @@ local L = ns.L
 local initialized = false
 local setDefaultButton = nil
 local preferFavoritesCheck = nil
+local optionsButton = nil
 local keybindButton = nil
+local badgeByButton = setmetatable({}, { __mode = "k" })
 
 local function GetCurrentBindingContext()
     if C_KeyBindings and C_KeyBindings.GetBindingContextForAction then
@@ -187,9 +189,10 @@ local function UpdateListButtonBadge(button)
     if not button then
         return
     end
-    if not button.SwiftMountDefaultBadge then
-        -- Non-interactive overlay icon so mouse clicks and controller focus pass through untouched.
-        local badge = button:CreateTexture(nil, "OVERLAY")
+    local badge = badgeByButton[button]
+    if not badge then
+        -- Non-interactive overlay icon stored in a weak table to avoid mutating Blizzard frames.
+        badge = button:CreateTexture(nil, "OVERLAY")
         badge:SetSize(16, 16)
         badge:SetPoint("TOPRIGHT", button, "TOPRIGHT", -6, -4)
         if badge.SetAtlas then
@@ -199,11 +202,11 @@ local function UpdateListButtonBadge(button)
         end
         badge:SetVertexColor(0.35, 0.85, 1.0, 1.0)
         badge:Hide()
-        button.SwiftMountDefaultBadge = badge
+        badgeByButton[button] = badge
     end
 
     local defaultID = ns.GetDefaultMountID()
-    button.SwiftMountDefaultBadge:SetShown(defaultID ~= nil and button.mountID == defaultID)
+    badge:SetShown(defaultID ~= nil and button.mountID == defaultID)
 end
 
 local function UpdatePreferFavoritesCheck()
@@ -357,6 +360,32 @@ local function CreateMountJournalButtons()
         end
     end)
 
+    -- "Options" button in the right side of MountJournal's bottom bar
+    optionsButton = CreateFrame("Button", "SwiftMountOptionsButton", MountJournal, "MagicButtonTemplate")
+    optionsButton:SetSize(96, 22)
+    optionsButton:SetPoint("BOTTOMRIGHT", MountJournal, "BOTTOMRIGHT", -6, 0)
+    optionsButton:SetText(L.OPTIONS_BUTTON)
+    FitButtonWidth(optionsButton, 96, 150)
+    optionsButton:SetScript("OnClick", function()
+        if ns.OpenOptions then
+            ns.OpenOptions()
+        end
+    end)
+    optionsButton:SetScript("OnEnter", function(self)
+        if not GameTooltip then
+            return
+        end
+        GameTooltip:SetOwner(self, "ANCHOR_TOPLEFT")
+        GameTooltip:SetText(L.ADDON_NAME .. " — " .. L.OPTIONS_BUTTON, 1, 1, 1)
+        GameTooltip:AddLine(L.OPTIONS_BUTTON_TT, nil, nil, nil, true)
+        GameTooltip:Show()
+    end)
+    optionsButton:SetScript("OnLeave", function()
+        if GameTooltip then
+            GameTooltip:Hide()
+        end
+    end)
+
     -- Keybind capture button in MountJournal's empty TOPRIGHT header strip
     keybindButton = CreateFrame("Button", "SwiftMountKeybindButton", MountJournal, "UIPanelButtonTemplate")
     keybindButton:SetSize(196, 24)
@@ -436,7 +465,9 @@ local function CreateMountJournalButtons()
     keybindButton:RegisterEvent("PLAYER_REGEN_DISABLED")
     keybindButton:SetScript("OnEvent", function(self, event)
         if event == "UPDATE_BINDINGS" then
-            ns.RefreshKeybindButton()
+            if MountJournal and MountJournal:IsShown() then
+                ns.RefreshKeybindButton()
+            end
         elseif event == "PLAYER_REGEN_DISABLED" and self.isListening then
             StopListening(self)
             ns.Print(L.KEYBIND_COMBAT_LOCKED)
@@ -446,6 +477,7 @@ local function CreateMountJournalButtons()
     if SmartNavigation_MarkFrameFocusable then
         SmartNavigation_MarkFrameFocusable(setDefaultButton)
         SmartNavigation_MarkFrameFocusable(preferFavoritesCheck)
+        SmartNavigation_MarkFrameFocusable(optionsButton)
         SmartNavigation_MarkFrameFocusable(keybindButton)
     end
 

@@ -37,6 +37,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 - **Mount Journal Controls:**
   - `Set Default` / `Clear Default` button next to the Mount button (auto-sized for translated labels).
   - Synced `Prefer Favorites` checkbox beside `Set Default` (kept in sync with `Options -> AddOns -> SwiftMount`).
+  - `Options` button in the bottom-right corner to open SwiftMount settings directly (out of combat).
   - Right-click context menu option (`Set as Default Mount` / `Clear Default Mount`).
   - Subtle cyan star badge on the Default Mount row (non-interactive overlay).
   - Inline `Mount Key` capture button in the top-right header (left-click to bind keyboard/mouse/gamepad/wheel, `Esc` or right-click cancels while capturing, right-click clears when idle; automatically cancels on hide or combat; auto-sized for translated labels).
@@ -60,22 +61,22 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
 
 | Locale | Language | File | Keys | Review Status |
 |---|---|---|---|---|
-| `enUS` | English (base) | `Locales/Base.lua` | 39/39 | Base fallback catalog |
-| `deDE` | German | `Locales/deDE.lua` | 38/38 | AI-assisted / unreviewed |
-| `esES` | Spanish (EU) | `Locales/esES.lua` | 38/38 | AI-assisted / unreviewed |
-| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 38/38 | AI-assisted / unreviewed |
-| `frFR` | French | `Locales/frFR.lua` | 38/38 | AI-assisted / unreviewed |
-| `itIT` | Italian | `Locales/itIT.lua` | 38/38 | AI-assisted / unreviewed |
-| `koKR` | Korean | `Locales/koKR.lua` | 38/38 | AI-assisted / unreviewed |
-| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 38/38 | AI-assisted / unreviewed |
-| `ruRU` | Russian | `Locales/ruRU.lua` | 38/38 | AI-assisted / unreviewed |
-| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 38/38 | AI-assisted / unreviewed |
-| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 38/38 | AI-assisted / unreviewed |
+| `enUS` | English (base) | `Locales/Base.lua` | 41/41 | Base fallback catalog |
+| `deDE` | German | `Locales/deDE.lua` | 40/40 | AI-assisted / unreviewed |
+| `esES` | Spanish (EU) | `Locales/esES.lua` | 40/40 | AI-assisted / unreviewed |
+| `esMX` | Spanish (LatAm) | `Locales/esMX.lua` | 40/40 | AI-assisted / unreviewed |
+| `frFR` | French | `Locales/frFR.lua` | 40/40 | AI-assisted / unreviewed |
+| `itIT` | Italian | `Locales/itIT.lua` | 40/40 | AI-assisted / unreviewed |
+| `koKR` | Korean | `Locales/koKR.lua` | 40/40 | AI-assisted / unreviewed |
+| `ptBR` | Portuguese (BR) | `Locales/ptBR.lua` | 40/40 | AI-assisted / unreviewed |
+| `ruRU` | Russian | `Locales/ruRU.lua` | 40/40 | AI-assisted / unreviewed |
+| `zhCN` | Simplified Chinese | `Locales/zhCN.lua` | 40/40 | AI-assisted / unreviewed |
+| `zhTW` | Traditional Chinese | `Locales/zhTW.lua` | 40/40 | AI-assisted / unreviewed |
 
 All 10 non-English locales inherit `L.ADDON_NAME = "SwiftMount"` from `Locales/Base.lua`. Contributions and native-speaker wording reviews are welcome.
 
 ## Controller Notes
-- Both Mount Journal buttons and the `Prefer Favorites` checkbox register with `SmartNavigation_MarkFrameFocusable` when present.
+- All Mount Journal buttons (`Set Default`, `Options`, `Mount Key`) and the `Prefer Favorites` checkbox register with `SmartNavigation_MarkFrameFocusable` when present.
 - The Default Mount badge is a non-interactive texture so it never intercepts mouse or gamepad focus.
 - Keyboard/gamepad capture only activates while explicitly listening and releases on `Esc`, `OnHide`, or entering combat.
 - Physical gamepad hardware testing has **not** been run yet.

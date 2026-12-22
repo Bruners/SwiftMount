@@ -103,3 +103,15 @@ function ns.RegisterOptions()
 
     Settings.RegisterAddOnCategory(category)
 end
+
+function ns.OpenOptions()
+    if InCombatLockdown and InCombatLockdown() then
+        ns.Print(L.ERR_OPEN_OPTIONS_COMBAT)
+        return
+    end
+    if ns.settingsCategory and Settings and Settings.OpenToCategory then
+        Settings.OpenToCategory(ns.settingsCategory:GetID())
+    else
+        ns.Print(L.OPTIONS_UNAVAILABLE)
+    end
+end
