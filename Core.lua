@@ -20,6 +20,11 @@ local UNDERWATER_ONLY_TYPES = {
     [254] = true,
 }
 
+-- Riding Turtle shares mountTypeID 453 with 60% ground mounts in Forever; match by spellID.
+local TURTLE_MOUNT_SPELLS = {
+    [30174] = true, -- Riding Turtle (mountID 125)
+}
+
 -- Forever riding training spell IDs mapped to ground speed.
 local RIDING_SPELLS = {
     { spellID = 33391, ground = 100 }, -- Journeyman Riding
@@ -359,9 +364,9 @@ function ns.GetMountProfile(mountID, spellID)
         mountTypeID = mTypeID
     end
 
-    local isAquatic = mountTypeID ~= nil and AQUATIC_MOUNT_TYPES[mountTypeID] == true
+    local isTurtle = (mountTypeID == 231) or (TURTLE_MOUNT_SPELLS[spellID] == true)
+    local isAquatic = (mountTypeID ~= nil and AQUATIC_MOUNT_TYPES[mountTypeID] == true) or isTurtle
     local isUnderwaterOnly = mountTypeID ~= nil and UNDERWATER_ONLY_TYPES[mountTypeID] == true
-    local isTurtle = mountTypeID == 231
 
     local fixedSpeed = mountTypeID and FOREVER_FIXED_SPEED_TYPES[mountTypeID] or nil
     local scalesWithRiding = mountTypeID ~= nil and FOREVER_SCALING_TYPES[mountTypeID] == true
@@ -521,7 +526,6 @@ local MOBILITY_SPELLS = {
     HUNTER_CHEETAH = { 5118 },
     ROGUE_SPRINT  = { 11305, 8696, 2983 },
     MAGE_BLINK    = { 1953 },
-    PALADIN_STEED = { 190784 },
 }
 
 local function GetKnownSpellName(spellIDs)
@@ -602,8 +606,6 @@ local function GetOutOfCombatMobilitySpell(isIndoors, inWater)
         return GetKnownSpellName(MOBILITY_SPELLS.ROGUE_SPRINT)
     elseif classTag == "MAGE" then
         return GetKnownSpellName(MOBILITY_SPELLS.MAGE_BLINK)
-    elseif classTag == "PALADIN" then
-        return GetKnownSpellName(MOBILITY_SPELLS.PALADIN_STEED)
     end
     return nil
 end
@@ -648,11 +650,6 @@ local function BuildCombatMobilityMacro()
             local blink = GetKnownSpellName(MOBILITY_SPELLS.MAGE_BLINK)
             if blink then
                 lines[#lines + 1] = "/cast " .. blink
-            end
-        elseif classTag == "PALADIN" then
-            local steed = GetKnownSpellName(MOBILITY_SPELLS.PALADIN_STEED)
-            if steed then
-                lines[#lines + 1] = "/cast " .. steed
             end
         end
     end
@@ -710,6 +707,10 @@ local function MigrateLegacyBinding()
 end
 
 function ns.SummonMount(forceRandom, suppressNoMountError)
+    if UnitOnTaxi and UnitOnTaxi("player") then
+        return false
+    end
+
     if IsMounted and IsMounted() then
         if Dismount then
             Dismount()
@@ -844,6 +845,13 @@ end
 
 actionButton:SetScript("PreClick", function(self, _, down)
     if not IsActiveClickPhase(down) then
+        return
+    end
+    if UnitOnTaxi and UnitOnTaxi("player") then
+        if not (InCombatLockdown and InCombatLockdown()) then
+            self:SetAttribute("type", nil)
+            self:SetAttribute("macrotext", nil)
+        end
         return
     end
     if InCombatLockdown and InCombatLockdown() then
