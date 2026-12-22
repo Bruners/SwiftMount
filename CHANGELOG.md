@@ -12,4 +12,5 @@
 - Dynamic button width fitting for localized labels (including keybind listening prompt).
 - Cached collected mounts with single-pass zero-allocation mount selection, persistent mount profiles, `NEW_MOUNT_ADDED` / `MOUNT_JOURNAL_SEARCH_UPDATED` / `C_MountJournal.SetIsFavorite` cache invalidation, and `ADDON_LOADED` unregistration once initialized.
 - Updated `X-Category` to `Companions` for CurseForge alignment.
+- Added in-game AddOns list icon (`Media/icon.tga` via `## IconTexture:`).
 - Localized across all 11 WoW client locales (`enUS` base + 10 AI-assisted, unreviewed locale files).

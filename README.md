@@ -16,15 +16,30 @@ Lightweight, zero-dependency World of Warcraft Forever addon (`SwiftMount`) that
 ## CurseForge Listing Copy
 
 **Summary:**  
-One-button smart mount for WoW Forever: summons your default or fastest favorite/random mount, switches to aquatic mounts in water, and lives right in the Mount Journal.
+One-key smart mount for WoW Forever: summons your default or fastest favorite/rare mount, switches to aquatic mounts in water, and falls back to class mobility spells indoors or in combat.
 
 **Description:**  
-SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
-- **One key to mount or dismount** — bind `SwiftMount -> Summon Mount / Dismount` in WoW's Keybindings UI or directly inside the Mount Journal.
-- **Smart fastest-mount selection** — detects your riding skill and learned riding spells, filters to your fastest usable mounts, avoids repeating your last mount, picks aquatic mounts in water, and avoids underwater-only/turtle mounts on dry land.
-- **Default Mount + `/mount random`** — set a default mount per character or opt in to the shared account-wide default without overwriting it on alts. Run `/mount random` anytime to summon a random fastest mount instead.
-- **Native Mount Journal controls** — `Set Default` / `Clear Default` button, right-click menu entry, gold crown badge, synced **Prefer Favorites** checkbox reusing Blizzard's native Favorites, and combat-safe inline keybind button.
-- **Clean built-in Options** — `Options -> AddOns -> SwiftMount` with no external libraries required.
+**SwiftMount Forever** is a lightweight, zero-dependency smart mount addon built specifically for **World of Warcraft Forever** (`1.60.1`). Press one key to mount, dismount, swim, or trigger your class movement spell — managed directly inside Blizzard's Mount Journal with zero extra windows.
+
+- **One Key for Everything:** Bind `SwiftMount -> Summon Mount / Dismount` in WoW's Keybindings UI or directly inside the Mount Journal (`Mount Key` button). Works with keyboard, mouse, wheel, and gamepad bindings.
+- **Optional Class Mobility Fallbacks (Off by Default):** Enable per character to press your mount key indoors, while moving, or in combat and automatically cast your class mobility spell — **Travel Form**, **Aquatic Form**, **Cat Form**, **Ghost Wolf**, **Aspect of the Cheetah**, **Sprint**, or **Blink**.
+- **Smart Fastest & Aquatic Selection:** Built on verified WoW Forever mount speed data. Automatically picks your fastest usable mounts for your riding skill, avoids repeating your last mount, switches to aquatic mounts in water, and keeps underwater/turtle mounts off dry land.
+- **Prefer Rarer Mounts:** Weights rare drop, raid, prestige, and special mounts (`5×`) and class mounts (`2×`) above starter racial mounts (`1×`) so your rare mounts appear more often while keeping your whole collection in rotation.
+- **Native Mount Journal Favorites:** Reuses Blizzard's built-in **Set Favorite** stars with a synced **Prefer Favorites** toggle right inside the Mount Journal — automatically falls back to all fastest mounts if no favorites match.
+- **Per-Character or Account-Wide Default Mount:** Crown any mount as your Default Mount (`Set Default` button or right-click menu, marked with a gold crown badge). Opt in to a shared account-wide default per character so alts can choose their own mount without overwriting your main's default.
+- **Zero Bloat, Native UI:** No external libraries, no custom frames to drag around, full **Options -> AddOns -> SwiftMount** integration (with one-click buttons between Settings and the Mount Journal), custom in-game AddOns list icon, and localization for all **11 WoW client languages**.
+
+**Quick Start:**
+1. Open the **Mount Journal** (`Shift+P` by default).
+2. Click **Mount Key** in the top-right corner and press any key to bind it.
+3. *(Optional)* Select a mount and click **Set Default**, toggle **Prefer Favorites**, or click **Options** to customize behavior.
+
+**Slash Commands:**
+- `/mount` *(or `/swiftmount`)* — Dismount, or summon your Default / random fastest mount.
+- `/mount random` *(or `/mount r`)* — Summon a random fastest usable mount even when a Default Mount is set.
+- `/mount clear` — Clear your active Default Mount.
+- `/mount options` *(or `/mount config`)* — Open SwiftMount settings.
+- `/mount help` — Print command usage.
 
 ---
 
@@ -50,6 +65,7 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
   - Class mobility fallback (per character, off by default)
   - Open Mount Journal button (closes settings and opens the Mount Journal out of combat)
 - **Class Mobility Fallbacks (Secure Keybind, disabled by default):** When enabled for the current character, pressing your SwiftMount keybind (or `/click SwiftMountActionButton`) indoors, while moving, or in combat automatically falls back via `SecureActionButtonTemplate` to your class mobility spell (**Travel Form** / **Aquatic Form** / **Cat Form**, **Ghost Wolf**, **Aspect of the Cheetah**, **Sprint**, or **Blink**). Legacy `SWIFTMOUNT_SUMMON` bindings migrate automatically on login. Note: `/mount` and `/swiftmount` slash commands cannot cast protected spells directly.
+- **In-Game AddOns List Icon:** Ships a 128×128 uncompressed 32-bit RGBA texture (`Media/icon.tga`) referenced via `## IconTexture:` in `SwiftMount.toc`.
 
 ## Slash Commands
 - `/mount` (or `/swiftmount`) — Dismount if mounted, else summon Default Mount or random fastest mount.
