@@ -47,9 +47,9 @@ SwiftMount Forever keeps mounting simple, fast, and native to Blizzard's UI:
   - Prefer rarer mounts
   - Account-wide default mount (per character)
   - Prefer aquatic mounts in water
-  - Class mobility fallback (per character)
+  - Class mobility fallback (per character, off by default)
   - Open Mount Journal button (closes settings and opens the Mount Journal out of combat)
-- **Class Mobility Fallbacks (Secure Keybind):** When enabled for the current character, pressing your SwiftMount keybind (or `/click SwiftMountActionButton`) indoors, while moving, or in combat automatically falls back via `SecureActionButtonTemplate` to your class mobility spell (**Travel Form** / **Aquatic Form** / **Cat Form**, **Ghost Wolf**, **Aspect of the Cheetah**, **Sprint**, or **Blink**). Legacy `SWIFTMOUNT_SUMMON` bindings migrate automatically on login. Note: `/mount` and `/swiftmount` slash commands cannot cast protected spells directly.
+- **Class Mobility Fallbacks (Secure Keybind, disabled by default):** When enabled for the current character, pressing your SwiftMount keybind (or `/click SwiftMountActionButton`) indoors, while moving, or in combat automatically falls back via `SecureActionButtonTemplate` to your class mobility spell (**Travel Form** / **Aquatic Form** / **Cat Form**, **Ghost Wolf**, **Aspect of the Cheetah**, **Sprint**, or **Blink**). Legacy `SWIFTMOUNT_SUMMON` bindings migrate automatically on login. Note: `/mount` and `/swiftmount` slash commands cannot cast protected spells directly.
 
 ## Slash Commands
 - `/mount` (or `/swiftmount`) — Dismount if mounted, else summon Default Mount or random fastest mount.

@@ -1,7 +1,7 @@
 local addonName, ns = ...
 local L = ns.L
 
-local CURRENT_SCHEMA = 5
+local CURRENT_SCHEMA = 6
 local RIDING_SKILL_ID = 762
 local BINDING_ACTION = "CLICK SwiftMountActionButton:LeftButton"
 local LEGACY_BINDING_ACTION = "SWIFTMOUNT_SUMMON"
@@ -174,10 +174,8 @@ local function InitSavedVariables()
             end
         end
     end
-    if charVer < 4 then
-        if SwiftMountCharDB.useMobilityFallback == nil then
-            SwiftMountCharDB.useMobilityFallback = true
-        end
+    if charVer < 6 then
+        SwiftMountCharDB.useMobilityFallback = false
     end
     SwiftMountCharDB.schemaVersion = CURRENT_SCHEMA
 
@@ -205,7 +203,7 @@ local function InitSavedVariables()
         SwiftMountCharDB.useAccountDefault = false
     end
     if type(SwiftMountCharDB.useMobilityFallback) ~= "boolean" then
-        SwiftMountCharDB.useMobilityFallback = true
+        SwiftMountCharDB.useMobilityFallback = false
     end
     if SwiftMountCharDB.defaultMountID ~= nil then
         local id = SwiftMountCharDB.defaultMountID

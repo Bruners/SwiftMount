@@ -92,7 +92,7 @@ function ns.RegisterOptions()
         SwiftMountCharDB,
         Settings.VarType.Boolean,
         L.OPT_MOBILITY_FALLBACK,
-        true
+        false
     )
     mobilityFallback:SetValueChangedCallback(function()
         if ns.RefreshCombatFallbackMacro then
